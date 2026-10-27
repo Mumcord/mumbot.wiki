@@ -1,0 +1,1 @@
+Mumbot is licensed under the [AGPL-3.0](https://github.com/Mumcord/mumbot/blob/main/LICENSE) · [Source code](https://github.com/Mumcord/mumbot) · [Mumcord](https://github.com/Mumcord/mumcord/wiki) · [Website](https://mumcord.app)
