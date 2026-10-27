@@ -1,6 +1,6 @@
 # Installation
 
-Current release: **0.1.0**. See the [releases page](https://github.com/Mumcord/mumbot/releases).
+Current release: **0.1.1**. See the [releases page](https://github.com/Mumcord/mumbot/releases).
 
 ## Binary
 
@@ -13,16 +13,16 @@ Current release: **0.1.0**. See the [releases page](https://github.com/Mumcord/m
 
 Check the download against `SHA256SUMS` from the same release:
 
-    curl -LO https://github.com/Mumcord/mumbot/releases/download/v0.1.0/mumbot-0.1.0-linux-x86_64.tar.gz
-    curl -LO https://github.com/Mumcord/mumbot/releases/download/v0.1.0/SHA256SUMS
-    sha256sum -c SHA256SUMS --ignore-missing && tar xzf mumbot-0.1.0-linux-x86_64.tar.gz
+    curl -LO https://github.com/Mumcord/mumbot/releases/download/v0.1.1/mumbot-0.1.1-linux-x86_64.tar.gz
+    curl -LO https://github.com/Mumcord/mumbot/releases/download/v0.1.1/SHA256SUMS
+    sha256sum -c SHA256SUMS --ignore-missing && tar xzf mumbot-0.1.1-linux-x86_64.tar.gz
     ./mumbot --version
 
 Each archive holds `mumbot` (`mumbot.exe` on Windows) next to the licence, README, changelog and `bot.example.toml`.
 
 ## Docker
 
-    docker pull ghcr.io/mumcord/mumbot:0.1.0
+    docker pull ghcr.io/mumcord/mumbot:0.1.1
 
 - Multi-arch (`linux/amd64`, `linux/arm64`), non-root (uid 10001), health check on `/health`.
 - Config at `/config/bot.toml`, the bot's certificate in the `/data` volume.

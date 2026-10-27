@@ -13,7 +13,7 @@ Use it only against local or throwaway test servers. Full reference: [docs/cli.m
 | `--cert` | the name | Persistent certificate name; reuse to keep the identity. |
 | `--superuser` | off | Log in as SuperUser (admin steps). |
 | `--timeout` | `10` | Seconds for login and each wait. |
-| `--hold` | `0` | Seconds to wait before exiting (see [#14](https://github.com/Mumcord/mumbot/issues/14)). |
+| `--hold` | `0` | Seconds to wait before exiting (fixed in 0.1.1, [#14](https://github.com/Mumcord/mumbot/issues/14)). |
 
 ## Subcommands
 
@@ -43,4 +43,16 @@ End a script that sends something with `sleep 1`, so the server receives it befo
 
 ## How Mumcord uses it
 
-Mumcord's end-to-end and smoke tests play a second user with this bot. It moves into channels, mutes, chats and sends voice, while the test checks what the Mumcord client shows. Failures show up as a non-zero exit code. The bot was carried over from Mumcord's own repository, so both share the same behaviour.
+Mumcord's end-to-end and smoke tests play a second user with this bot. It moves into channels, mutes, chats and sends voice, while the test checks what the Mumcord client shows. Failures show up as a non-zero exit code. The bot was carried over from Mumcord's own repository.
+
+### How Mumcord's E2E tests use the bot
+
+Mumcord uses a **pinned release** of this bot, not a copy of the code:
+
+- `scripts/mumbot.env` in the Mumcord repository holds the version (currently 0.1.1) and the SHA256 of every release archive (from the release's `SHA256SUMS`).
+- `scripts/fetch-mumbot.sh <linux-x86_64|linux-aarch64|windows-x86_64|macos-universal> <dest>` downloads the archive, checks the hash and unpacks the binary. Archives are cached in `~/.cache/mumbot`.
+- **E2E:** the build step fetches the Linux x86_64 binary next to the app binaries, and the test container exports `MUMCORD_TESTENV_DIR` (where the test server's `.env` with the SuperUser password lives) and `MUMCORD_BOT_DATA` (where the bot keeps its certificates).
+- **Smoke test:** each CI job fetches the binary for its own platform and passes it to `smoke.sh --bot`.
+- **Live engine tests:** they use the mumbot library at the same tag.
+
+To move Mumcord to a new bot release, bump all lines in `mumbot.env` together.

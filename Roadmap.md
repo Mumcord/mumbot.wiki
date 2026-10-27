@@ -9,6 +9,8 @@ Source: [specs/roadmap.md](https://github.com/Mumcord/mumbot/blob/main/specs/roa
 | 0 | Test bot: scripted CLI, `expect` checks, voice checks, load generator | Built (carried over from Mumcord) |
 | 1 | Webhook bot: messages from outside systems into a channel | Built, released as 0.1.0 |
 
+Release 0.1.1 fixes the test bot dropping the connection before `--hold` and before sent messages were confirmed ([#14](https://github.com/Mumcord/mumbot/issues/14), PR [#15](https://github.com/Mumcord/mumbot/pull/15)).
+
 ## Open issues
 
 | Issue | Topic | Type |
@@ -19,7 +21,6 @@ Source: [specs/roadmap.md](https://github.com/Mumcord/mumbot/blob/main/specs/roa
 | [#7](https://github.com/Mumcord/mumbot/issues/7) | Configurable voice bitrate | Feature |
 | [#8](https://github.com/Mumcord/mumbot/issues/8) | Peer module: register users at mumpeer and announce the relay | Feature |
 | [#13](https://github.com/Mumcord/mumbot/issues/13) | Webhook: send message cards | Feature |
-| [#14](https://github.com/Mumcord/mumbot/issues/14) | Test bot: `--hold` disconnects before waiting | Bug |
 
 ## Candidate ideas (not specified yet)
 

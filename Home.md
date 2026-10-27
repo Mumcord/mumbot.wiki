@@ -27,7 +27,7 @@ Mumbot comes from the makers of [Mumcord](https://github.com/Mumcord/mumcord/wik
 ## Quick start
 
 ```bash
-docker pull ghcr.io/mumcord/mumbot:0.1.0
+docker pull ghcr.io/mumcord/mumbot:0.1.1
 ```
 
 Then follow [Installation](Installation) and [Webhook](Webhook). The full reference docs live in the [repository](https://github.com/Mumcord/mumbot/tree/main/docs).
