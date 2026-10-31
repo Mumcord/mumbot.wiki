@@ -1,8 +1,8 @@
 # Test bot CLI
 
-Every `mumbot` subcommand except `webhook` drives the **scripted test bot**: it connects, runs a step (or a whole script) and exits. **Exit code 0 means the step passed**; an error or timeout prints the reason on stderr and exits with 1.
+The **scripted test bot** is in the tester build (`mumbot-tester`, from the next release; in 0.1.1 it is part of the single build). Every test subcommand connects, runs a step (or a whole script) and exits. **Exit code 0 means the step passed**; an error or timeout prints the reason on stderr and exits with 1.
 
-Use it only against local or throwaway test servers. Full reference: [docs/cli.md](https://github.com/Mumcord/mumbot/blob/main/docs/cli.md).
+The main build answers a test subcommand with a pointer to the tester build and exit code 2. Use it only against local or throwaway test servers; CI setup: [Tester and CI](Tester-and-CI). Full reference: [docs/cli.md](https://github.com/Mumcord/mumbot/blob/main/docs/cli.md).
 
 ## Global options
 

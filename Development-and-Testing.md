@@ -3,9 +3,10 @@
 ## Build and checks
 
     cargo build --release                  # Rust 1.90+, CMake (builds Opus)
+    cargo build --release --features tester   # tester build
     cargo fmt --check
-    cargo clippy --all-targets -- -D warnings
-    cargo test
+    cargo clippy --all-targets -- -D warnings && cargo test                                      # main build
+    cargo clippy --all-targets --features tester -- -D warnings && cargo test --features tester  # tester build
 
 ## Local test server (testenv)
 
@@ -24,7 +25,7 @@ Never test against public or third-party Mumble servers.
 
 Ignored by default; they need the test server.
 
-    MUMBOT_LIVE=1 cargo test -- --ignored --test-threads=1
+    MUMBOT_LIVE=1 cargo test --features tester -- --ignored --test-threads=1
 
 ## CI gate
 

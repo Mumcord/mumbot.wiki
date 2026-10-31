@@ -2,7 +2,7 @@
 
 ## Voice checks
 
-The test bot sends and receives real Opus voice (same codec settings as the Mumcord client), over UDP with the TCP tunnel as fallback.
+The test bot sends and receives real Opus voice (same codec settings as the Mumcord client), over UDP with the TCP tunnel as fallback. Voice checks are in the tester build. `play` sends at the `[voice]` bitrate: `--bitrate`, `--frame-ms` or `MUMBOT_VOICE_BITRATE` (from the next release the default is 96000 bit/s instead of 40000, capped by the server's bandwidth limit).
 
 | Subcommand | Does | Prints |
 |---|---|---|
@@ -30,7 +30,7 @@ A 6 s speech-like reference clip is in [`testenv/audio/speech.wav`](https://gith
 
     testenv/scale/up.sh
     mkdir -p /tmp/loadtest
-    cargo run --release --example loadtest -- --users 1000 \
+    cargo run --release --features tester --example loadtest -- --users 1000 \
       --churn-file /tmp/loadtest/churn --talk-file /tmp/loadtest/talk --cert-dir /tmp/loadtest/certs
     touch /tmp/loadtest/churn      # churn on; rm switches it off
     testenv/scale/down.sh

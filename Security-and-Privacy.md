@@ -1,0 +1,54 @@
+# Security and privacy
+
+What mumbot protects, what it does not (yet), and what you have to take care of. Full notes: [docs/security.md](https://github.com/Mumcord/mumbot/blob/main/docs/security.md).
+
+## All modules
+
+- **TLS always** to the Mumble server, with the bot's own client certificate. There is no plaintext mode.
+- **The client certificate is the bot's identity.** Registrations and permissions are tied to it. Keep the data folder (`/data` in Docker) on a persistent volume, back it up like a password, never share or commit it.
+- **Logs** hold request metadata only: no API keys, no passwords, no message texts, no certificates.
+- **Docker**: non-root user (uid 10001); the examples add a read-only root filesystem, no capabilities and `no-new-privileges`.
+- **Secrets** (`SERVER_PASSWORD`, `MUMBOT_PEER_API_SECRET`, API keys) belong in the environment, a git-ignored `.env` or a private `bot.toml`, never in Git.
+
+## Server certificate checking
+
+| Module | Checks the server certificate? |
+|---|---|
+| `peer` | Always: `server.server_cert_sha256` is required; any other certificate is refused. |
+| `history` | When `server_cert_sha256` is set. Set it: the bot hands out recorded chat. |
+| `music` | When `server_cert_sha256` is set. |
+| `webhook` (alone) | No. Run it on the same host or a trusted network as the server, or over a VPN. Pinning is planned. |
+| Test bot | No. Only for local or throwaway servers. |
+
+## Webhook
+
+- Plain HTTP on `127.0.0.1:8080` by default. To reach it from other machines, put a TLS reverse proxy in front and keep the bot's port on loopback.
+- One long random key per caller (`openssl rand -hex 32`), limited to its channels, rate-limited (20 per minute by default), compared in constant time. Keys are read at startup; rotate by adding the new key, restarting, switching the caller, removing the old key.
+- Caller text is escaped: only a small Markdown subset and `http`/`https` links get through, never HTML.
+
+## Peer
+
+- Requires a pinned server certificate and refuses any other server.
+- The relay's API secret (32+ characters) lives in a private file or `MUMBOT_PEER_API_SECRET`, never in `bot.toml`.
+- Over `https` the relay API's certificate is pinned with `api_fp`; plain `http` to another host logs a warning.
+- Hands out short-lived relay tokens only; it never sees or relays voice.
+
+## History: privacy defaults
+
+- Records **only the channels you list**, never private messages, never voice.
+- Keeps messages **at most 7 days** (`retention_days`, 1 to 7) and **the newest 5000 per channel** (`max_messages_per_channel`).
+- The SQLite file is readable only by the bot's user; logs hold counts and errors, no texts, names or certificate hashes.
+- Its comment tells everyone what it records, for how long, and that private messages and voice are not recorded. This cannot be turned off.
+- Only people who currently receive a channel can load its history, and only from before they joined.
+- Tell the people on your server that a bot records the channel chat. To delete everything, stop the bot and delete the database file with its `-wal` and `-shm` files.
+
+## Music
+
+- Plain HTTP on `127.0.0.1:8081` by default, with its own API keys: a webhook key cannot play audio.
+- Files only from `media_dir` (no absolute paths, `..` or symlinks leading out); mount it read-only.
+- URLs are off by default, then only from listed hosts, never to private addresses unless `allow_private = true`, without redirects, with size, length and time limits.
+- Logs show the key label, endpoint, status and a URL's host only.
+
+## Test bot (tester build)
+
+Only for local or throwaway test servers. Generate the SuperUser password per CI run and remove the server with its volumes afterwards. `superuser = true` and `--superuser` are never for production.

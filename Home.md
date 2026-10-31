@@ -1,33 +1,35 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Mumcord/mumbot/main/docs/assets/icon/mumbot-128.png" alt="mumbot icon" width="96" height="96" />
+</p>
+
 # mumbot
 
-**Bots that join your Mumble server like a person would: post alerts, drive tests, fill channels.**
+**Bots that join your Mumble server like a person would: post alerts, announce a relay, keep chat history, play music, drive tests.**
 
-Mumbot is one small binary (or Docker image) with headless bots for [Mumble](https://www.mumble.info/) voice chat. Every bot logs in with its own certificate, exactly like a person with a Mumble client. It works with **any unmodified, standard Mumble server**: no server plugin, no server config change, no protocol extension.
+mumbot is one small binary (or Docker image) with headless bots for [Mumble](https://www.mumble.info/) voice chat. It is built from **modules**: run one, or several together as one bot user on one connection. Every bot logs in with its own client certificate, exactly like a person with a Mumble client, so it works with **any unmodified, standard Mumble server**: no server plugin, no server config change, no protocol extension.
 
-Mumbot comes from the makers of [Mumcord](https://github.com/Mumcord/mumcord/wiki), a modern Mumble client. You do not need Mumcord to use it.
+mumbot comes from the makers of [Mumcord](https://github.com/Mumcord/mumcord/wiki), a modern Mumble client. You do not need Mumcord to use it; the `peer` and `history` modules add features for Mumcord users.
+
+> **Release status.** Release 0.1.1 has the webhook bot and the test bot in one build. The `peer`, `history` and `music` modules, `mumbot run`, the `[voice]` settings and the separate tester build are on `main` and ship with the next release.
 
 ## Modules
 
-| Module | What it does | Status |
-|---|---|---|
-| **Webhook** | A script, monitoring or CI sends one HTTP request with an API key; the bot posts it into a channel. See [Webhook](Webhook). | Available |
-| **Test bot** | A scripted second participant for automated tests: chat, user state, admin steps, `expect` checks, voice checks. See [Test bot CLI](Test-Bot-CLI). | Available |
-| **Load test** | Fills a local server with up to 1000 users. See [Voice checks and load test](Voice-Checks-and-Load-Test). | Available |
-| Music, History, Peer, Modular | Planned. See [Roadmap](Roadmap). | Coming |
+| Module | What it does | Build | Page |
+|---|---|---|---|
+| `webhook` | Monitoring, CI or a script sends one HTTP request with an API key; the bot posts it into a channel. | main + tester | [Webhook](Webhook) |
+| `peer` | Connects the server to a [mumpeer](https://github.com/Mumcord/mumpeer) relay: announces it to Mumcord clients and hands out short-lived relay tokens. | main + tester | [Peer](Peer) |
+| `history` | Records the chat of the channels you choose and hands it to Mumcord clients that were offline. | main + tester | [History](History) |
+| `music` | Plays MP3s as voice into a channel, with a queue, skip, stop and volume over an HTTP API. | main + tester | [Music](Music) |
+| Test bot | A scripted second participant for automated tests: chat, user state, admin steps, checks, voice. | tester only | [Tester and CI](Tester-and-CI) |
 
-## Quick links
+How to combine them: [Modules](Modules).
 
-- [Installation](Installation): binaries, Docker, from source
-- [Configuration](Configuration): the `bot.toml` file
-- [Webhook](Webhook): HTTP API and curl examples
-- [Examples](Examples): ready-made Docker Compose setups
-- [Security](Security): API keys, certificate, TLS
-- [Development and testing](Development-and-Testing) and [Roadmap](Roadmap)
+## Where to start
 
-## Quick start
+- [Getting started](Getting-Started): main build or tester build, Docker or binary, first message in a minute.
+- [Configuration](Configuration): every key of `bot.toml`.
+- [Docker and Compose](Docker-and-Compose): ready-made setups.
+- [Security and privacy](Security-and-Privacy): what the bots protect and what you must take care of.
+- [Troubleshooting](Troubleshooting) and [FAQ](FAQ).
 
-```bash
-docker pull ghcr.io/mumcord/mumbot:0.1.1
-```
-
-Then follow [Installation](Installation) and [Webhook](Webhook). The full reference docs live in the [repository](https://github.com/Mumcord/mumbot/tree/main/docs).
+The full reference docs live in the [repository](https://github.com/Mumcord/mumbot/tree/main/docs); this wiki is the friendly overview.

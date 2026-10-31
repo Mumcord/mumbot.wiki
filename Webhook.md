@@ -1,12 +1,15 @@
-# Webhook
+# Webhook module
 
-`mumbot webhook` is a long-running bot with a small HTTP API. An outside system (monitoring, CI, a script) sends one request with an API key and the bot posts the text into a Mumble channel. Nothing runs on the Mumble server.
+`mumbot webhook` runs the webhook module: a long-running bot with a small HTTP API. An outside system (monitoring, CI, a script) sends one request with an API key and the bot posts the text into a Mumble channel. Nothing runs on the Mumble server.
 
 Full reference: [docs/webhook.md](https://github.com/Mumcord/mumbot/blob/main/docs/webhook.md) and [docs/http-api.md](https://github.com/Mumcord/mumbot/blob/main/docs/http-api.md).
 
 ## Run it
 
     mumbot webhook --config bot.toml
+    mumbot run --config bot.toml --modules webhook,history   # with other modules (from the next release)
+
+It needs `[http]` and at least one `[[keys]]` in `bot.toml` ([Configuration](Configuration#http-and-keys-the-webhook-module)). The Docker image runs `webhook` by default.
 
 The bot reconnects after a dropped link. It exits non-zero only when the config is invalid, the listener cannot bind or the very first login fails.
 
@@ -18,7 +21,7 @@ The bot reconnects after a dropped link. It exits non-zero only when the config 
 | `GET /channels` | yes | Lists the channels this key may write to. |
 | `GET /health` | no | Connection state, uptime. |
 
-Authentication: header `X-API-Key: <key>`. A key may only write to its own `channels`. A wrong or missing key gets `401`.
+Authentication: header `X-API-Key: <key>`. A key may only write to its own `channels`. A wrong or missing key gets `401`, a channel outside the key's list `403`, too many requests `429`.
 
 ## Examples
 
@@ -58,4 +61,8 @@ Text is escaped; only a small Markdown subset becomes formatting.
 - Rate limit: 20 requests per minute per key by default.
 - Keys are read at startup; to rotate, add the new block, restart, switch the caller, remove the old block.
 
-More in [Security](Security). Setups to copy: [Examples](Examples).
+## Server certificate
+
+The webhook module does not check the server's certificate yet, and rejects `server.server_cert_sha256` when it runs without the peer or history module. Run it on the same host or a trusted network as the server.
+
+More in [Security and privacy](Security-and-Privacy). Setups to copy: [Docker and Compose](Docker-and-Compose).
