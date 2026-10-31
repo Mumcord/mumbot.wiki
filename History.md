@@ -1,6 +1,6 @@
 # History module
 
-> Ships with the next release (on `main` today).
+> Available since release 0.2.0.
 
 Mumble servers keep no chat history: whoever was offline misses what was said. Mumcord clients fill those gaps among each other with **history sync**, but only while someone who saw the messages is online. The history module is that someone, around the clock. It records the chat of the channels you choose and answers Mumcord's history sync requests exactly like a Mumcord client with "Share my channel history" switched on. Nothing is installed or changed on the server.
 

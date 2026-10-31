@@ -1,6 +1,6 @@
 # Peer module
 
-> Ships with the next release (on `main` today).
+> Available since release 0.2.0.
 
 The peer module connects a Mumble server to a [mumpeer](https://github.com/Mumcord/mumpeer) relay. Two Mumcord clients that cannot reach each other directly (strict NAT, blocked UDP) can then meet on the relay, and users can hide their IP address from the other person. The bot only tells Mumcord clients where the relay is and fetches short-lived tokens for them. It never relays voice itself, and the Mumble server stays unmodified. Official Mumble clients ignore it.
 

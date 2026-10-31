@@ -11,7 +11,7 @@ Rules for the whole file:
 - Values do not expand environment variables. Only the connect password has an environment fallback (`SERVER_PASSWORD`).
 - `bot.toml` holds API keys and passwords: keep it private and never commit it.
 
-> `[modules]`, `[peer]`, `[history]`, `[music]` and `[voice]` take effect from the next release (on `main` today). Release 0.1.1 knows `[server]`, `[http]`, `[[keys]]` and `[[token]]`.
+> `[modules]`, `[peer]`, `[history]`, `[music]` and `[voice]` take effect since release 0.2.0. Release 0.1.1 knew `[server]`, `[http]`, `[[keys]]` and `[[token]]`.
 
 ## `[modules]`: which modules `mumbot run` starts (optional)
 

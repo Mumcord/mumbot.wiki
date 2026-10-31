@@ -5,7 +5,7 @@
 | Image | Contains |
 |---|---|
 | `ghcr.io/mumcord/mumbot:<version>` | The main build: `webhook`, `peer`, `history`, `music`. |
-| `ghcr.io/mumcord/mumbot-tester:<version>` | The same plus the test bot (from the next release). |
+| `ghcr.io/mumcord/mumbot-tester:<version>` | The same plus the test bot. |
 
 - Multi-arch (`linux/amd64`, `linux/arm64`), runs as uid 10001.
 - `MUMBOT_CONFIG=/config/bot.toml`, `MUMBOT_DATA=/data`, `RUST_LOG=info`.
@@ -26,8 +26,6 @@ All in [`examples/`](https://github.com/Mumcord/mumbot/tree/main/examples), each
 | [`music/`](https://github.com/Mumcord/mumbot/tree/main/examples/music) | Music bot with a read-only media folder. |
 | [`ci-test-bot/`](https://github.com/Mumcord/mumbot/tree/main/examples/ci-test-bot) | A throwaway server plus the tester image for CI. |
 
-> The peer, history and music modules need an image from the next release. Until then, build the image from the repository as [`examples/music/README.md`](https://github.com/Mumcord/mumbot/blob/main/examples/music/README.md) shows.
-
 The examples harden the container: `read_only: true`, `cap_drop: [ALL]`, `no-new-privileges`, ports published to `127.0.0.1` only. Secrets come from the git-ignored `.env`.
 
 ## Webhook
@@ -35,7 +33,7 @@ The examples harden the container: `read_only: true`, `cap_drop: [ALL]`, `no-new
 ```yaml
 services:
   mumbot:
-    image: ghcr.io/mumcord/mumbot:0.1.1
+    image: ghcr.io/mumcord/mumbot:0.2.0
     restart: unless-stopped
     environment:
       SERVER_PASSWORD: ${SERVER_PASSWORD:-}
@@ -68,7 +66,7 @@ Three services: a Mumble server, the mumpeer relay and the peer bot sharing the 
       - mumpeer-data:/var/lib/mumpeer
 
   mumbot:
-    image: ghcr.io/mumcord/mumbot:<next release>
+    image: ghcr.io/mumcord/mumbot:0.2.0
     command: ["peer"]
     network_mode: "service:mumpeer"
     environment:
@@ -94,7 +92,7 @@ Every step, including how to read the server's certificate fingerprint: [example
 ```yaml
 services:
   mumbot:
-    image: ghcr.io/mumcord/mumbot:<next release>
+    image: ghcr.io/mumcord/mumbot:0.2.0
     command: ["history"]
     restart: unless-stopped
     environment:
@@ -125,7 +123,7 @@ database = "/data/history.sqlite3"
 ```yaml
 services:
   mumbot:
-    image: ghcr.io/mumcord/mumbot:<next release>
+    image: ghcr.io/mumcord/mumbot:0.2.0
     command: ["music"]
     ports:
       - "127.0.0.1:8081:8081"
@@ -144,7 +142,7 @@ With `[music] listen = "0.0.0.0:8081"` and `media_dir = "/media"` in `bot.toml`.
 ```yaml
 services:
   mumbot:
-    image: ghcr.io/mumcord/mumbot:<next release>
+    image: ghcr.io/mumcord/mumbot:0.2.0
     command: ["run"]
     environment:
       MUMBOT_MODULES: webhook,history

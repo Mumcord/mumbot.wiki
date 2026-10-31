@@ -6,12 +6,12 @@ Source: [specs/roadmap.md](https://github.com/Mumcord/mumbot/blob/main/specs/roa
 
 | Epic | What | Status |
 |---|---|---|
-| 0 | Test bot: scripted CLI, `expect` checks, voice checks, load generator | Released (0.1.0); tester-only build from the next release |
+| 0 | Test bot: scripted CLI, `expect` checks, voice checks, load generator | Released (0.1.0); tester-only build since 0.2.0 |
 | 1 | Webhook bot: messages from outside systems into a channel | Released (0.1.0) |
-| 2 | Peer module: announces a mumpeer relay to Mumcord clients ([#8](https://github.com/Mumcord/mumbot/issues/8)) | On `main`, next release |
-| 3 | Modular bot and two release builds ([#5](https://github.com/Mumcord/mumbot/issues/5), [#16](https://github.com/Mumcord/mumbot/issues/16)) | On `main`, next release |
-| 4 | History module: records channel chat for Mumcord's history sync ([#2](https://github.com/Mumcord/mumbot/issues/2)) | On `main`, next release |
-| 5 | Music module: plays MP3s as voice over an HTTP API ([#3](https://github.com/Mumcord/mumbot/issues/3)) | On `main`, next release |
+| 2 | Peer module: announces a mumpeer relay to Mumcord clients ([#8](https://github.com/Mumcord/mumbot/issues/8)) | Released (0.2.0) |
+| 3 | Modular bot and two release builds ([#5](https://github.com/Mumcord/mumbot/issues/5), [#16](https://github.com/Mumcord/mumbot/issues/16)) | Released (0.2.0) |
+| 4 | History module: records channel chat for Mumcord's history sync ([#2](https://github.com/Mumcord/mumbot/issues/2)) | Released (0.2.0) |
+| 5 | Music module: plays MP3s as voice over an HTTP API ([#3](https://github.com/Mumcord/mumbot/issues/3)) | Released (0.2.0) |
 
 Also on `main`: configurable voice bitrate ([#7](https://github.com/Mumcord/mumbot/issues/7)).
 

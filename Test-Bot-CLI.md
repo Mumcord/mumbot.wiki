@@ -1,6 +1,6 @@
 # Test bot CLI
 
-The **scripted test bot** is in the tester build (`mumbot-tester`, from the next release; in 0.1.1 it is part of the single build). Every test subcommand connects, runs a step (or a whole script) and exits. **Exit code 0 means the step passed**; an error or timeout prints the reason on stderr and exits with 1.
+The **scripted test bot** is in the tester build (`mumbot-tester`, since 0.2.0; in 0.1.1 it was part of the single build). Every test subcommand connects, runs a step (or a whole script) and exits. **Exit code 0 means the step passed**; an error or timeout prints the reason on stderr and exits with 1.
 
 The main build answers a test subcommand with a pointer to the tester build and exit code 2. Use it only against local or throwaway test servers; CI setup: [Tester and CI](Tester-and-CI). Full reference: [docs/cli.md](https://github.com/Mumcord/mumbot/blob/main/docs/cli.md).
 
@@ -49,7 +49,7 @@ Mumcord's end-to-end and smoke tests play a second user with this bot. It moves 
 
 Mumcord uses a **pinned release** of this bot, not a copy of the code:
 
-- `scripts/mumbot.env` in the Mumcord repository holds the version (currently 0.1.1) and the SHA256 of every release archive (from the release's `SHA256SUMS`).
+- `scripts/mumbot.env` in the Mumcord repository holds the version (currently 0.2.0) and the SHA256 of every release archive (from the release's `SHA256SUMS`).
 - `scripts/fetch-mumbot.sh <linux-x86_64|linux-aarch64|windows-x86_64|macos-universal> <dest>` downloads the archive, checks the hash and unpacks the binary. Archives are cached in `~/.cache/mumbot`.
 - **E2E:** the build step fetches the Linux x86_64 binary next to the app binaries, and the test container exports `MUMCORD_TESTENV_DIR` (where the test server's `.env` with the SuperUser password lives) and `MUMCORD_BOT_DATA` (where the bot keeps its certificates).
 - **Smoke test:** each CI job fetches the binary for its own platform and passes it to `smoke.sh --bot`.

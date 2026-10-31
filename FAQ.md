@@ -10,10 +10,10 @@ No. The webhook and music modules work for everyone in any client. The `peer` an
 The main build (`mumbot`, `ghcr.io/mumcord/mumbot`) for bots on real servers. The tester build (`mumbot-tester`, `ghcr.io/mumcord/mumbot-tester`) adds the scripted test bot for CI. Both binaries are called `mumbot`. See [Getting started](Getting-Started).
 
 **Can I run several modules at once?**
-Yes, from the next release: `mumbot run --modules webhook,history,music` or `[modules] enabled = [...]`. They share one connection and appear as one bot user. See [Modules](Modules).
+Yes, since 0.2.0: `mumbot run --modules webhook,history,music` or `[modules] enabled = [...]`. They share one connection and appear as one bot user. See [Modules](Modules).
 
 **Which release has which module?**
-Release 0.1.1: webhook and test bot in one build. The next release adds `peer`, `history`, `music`, `mumbot run`, `[voice]` and the separate tester build. See the [changelog](https://github.com/Mumcord/mumbot/blob/main/CHANGELOG.md).
+Release 0.1.1 was webhook and test bot in one build. Release 0.2.0 added `peer`, `history`, `music`, `mumbot run`, `[voice]` and the separate tester build. See the [changelog](https://github.com/Mumcord/mumbot/blob/main/CHANGELOG.md).
 
 **Does the history bot record private messages or voice?**
 Never. Only channel messages of the channels you list, kept at most 7 days and at most 5000 per channel by default. Its comment tells everyone. See [History](History).

@@ -7,7 +7,7 @@ Full reference: [docs/webhook.md](https://github.com/Mumcord/mumbot/blob/main/do
 ## Run it
 
     mumbot webhook --config bot.toml
-    mumbot run --config bot.toml --modules webhook,history   # with other modules (from the next release)
+    mumbot run --config bot.toml --modules webhook,history   # with other modules
 
 It needs `[http]` and at least one `[[keys]]` in `bot.toml` ([Configuration](Configuration#http-and-keys-the-webhook-module)). The Docker image runs `webhook` by default.
 

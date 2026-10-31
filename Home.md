@@ -10,7 +10,7 @@ mumbot is one small binary (or Docker image) with headless bots for [Mumble](htt
 
 mumbot comes from the makers of [Mumcord](https://github.com/Mumcord/mumcord/wiki), a modern Mumble client. You do not need Mumcord to use it; the `peer` and `history` modules add features for Mumcord users.
 
-> **Release status.** Release 0.1.1 has the webhook bot and the test bot in one build. The `peer`, `history` and `music` modules, `mumbot run`, the `[voice]` settings and the separate tester build are on `main` and ship with the next release.
+> **Release status.** Release 0.2.0 is current: webhook, `peer`, `history` and `music` modules, `mumbot run`, `[voice]` settings and the separate `mumbot` and `mumbot-tester` builds.
 
 ## Modules
 

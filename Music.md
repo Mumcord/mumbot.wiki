@@ -1,6 +1,6 @@
 # Music module
 
-> Ships with the next release (on `main` today).
+> Available since release 0.2.0.
 
 The music module plays MP3 files as normal Mumble voice into a channel, so everyone there hears them, in any client. Scripts, CI jobs or people control it over an HTTP API with an API key: play, queue, skip, stop, volume. Nothing is installed on the server.
 

@@ -2,7 +2,7 @@
 
 ## Main build or tester build?
 
-From the next release on, every release ships two variants. Both binaries are called `mumbot`; only the archive and image names differ.
+Since release 0.2.0, every release ships two variants. Both binaries are called `mumbot`; only the archive and image names differ.
 
 | | **mumbot** (main) | **mumbot-tester** |
 |---|---|---|
@@ -15,7 +15,7 @@ Targets: `linux-x86_64` and `linux-aarch64` (static, `.tar.gz`), `windows-x86_64
 
 A test command such as `say` in the main build prints a pointer to the tester build and exits with code 2. `register` is in both builds.
 
-> Release 0.1.1 is a single build with the webhook bot and the test bot. The split, the tester archives and the `mumbot-tester` image start with the next release.
+> Release 0.1.1 was a single build with the webhook bot and the test bot. The split into main and tester builds starts with 0.2.0.
 
 ## First message with Docker (webhook)
 
@@ -38,7 +38,7 @@ chmod 644 bot.toml
 
 docker run -d --name mumbot -p 127.0.0.1:8080:8080 \
   -v "$PWD/bot.toml:/config/bot.toml:ro" -v mumbot-data:/data \
-  ghcr.io/mumcord/mumbot:0.1.1
+  ghcr.io/mumcord/mumbot:0.2.0
 
 curl -s -H "X-API-Key: $KEY" http://127.0.0.1:8080/channels   # find the channel id
 curl -s -X POST http://127.0.0.1:8080/message -H "X-API-Key: $KEY" \
@@ -53,9 +53,9 @@ No server at hand? [Docker and Compose](Docker-and-Compose) has a setup that sta
 ## Binary
 
 ```bash
-curl -LO https://github.com/Mumcord/mumbot/releases/download/v0.1.1/mumbot-0.1.1-linux-x86_64.tar.gz
-curl -LO https://github.com/Mumcord/mumbot/releases/download/v0.1.1/SHA256SUMS
-sha256sum -c SHA256SUMS --ignore-missing && tar xzf mumbot-0.1.1-linux-x86_64.tar.gz
+curl -LO https://github.com/Mumcord/mumbot/releases/download/v0.2.0/mumbot-0.2.0-linux-x86_64.tar.gz
+curl -LO https://github.com/Mumcord/mumbot/releases/download/v0.2.0/SHA256SUMS
+sha256sum -c SHA256SUMS --ignore-missing && tar xzf mumbot-0.2.0-linux-x86_64.tar.gz
 ./mumbot webhook --config bot.toml
 ```
 
@@ -63,7 +63,7 @@ Each archive holds `mumbot` (`mumbot.exe` on Windows) at the top level, next to 
 
 ## Running the other modules
 
-From the next release (on `main` today):
+Since release 0.2.0:
 
 ```bash
 mumbot peer --config bot.toml

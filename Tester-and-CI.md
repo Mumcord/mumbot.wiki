@@ -8,7 +8,7 @@ The **tester build** is the main build plus the scripted test bot: a second part
 | Archive | `mumbot-tester-<version>-<target>` (the binary inside is still `mumbot`) |
 | From source | `cargo build --release --features tester` |
 
-> The tester build starts with the next release. In release 0.1.1 the test bot is part of the single `mumbot` build. Every command, flag and output stays the same; CI setups only change the archive or image name.
+> The tester build exists since release 0.2.0. In release 0.1.1 the test bot was part of the single `mumbot` build. Every command, flag and output stays the same; CI setups only change the archive or image name.
 
 The main build answers a test command with a pointer to the tester build and exit code 2.
 
@@ -55,4 +55,4 @@ Ready to copy: [`smoke-test.sh`](https://github.com/Mumcord/mumbot/blob/main/exa
 
 ## How Mumcord uses it
 
-Mumcord's end-to-end and smoke tests play a second user with this bot and download a pinned release, checked against `SHA256SUMS`. When Mumcord moves to a release with the tester split, it downloads the `mumbot-tester-…` archive instead.
+Mumcord's end-to-end and smoke tests play a second user with this bot and download a pinned release, checked against `SHA256SUMS`. Since release 0.2.0 it downloads the `mumbot-tester-…` archive.

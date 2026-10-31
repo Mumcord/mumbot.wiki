@@ -27,7 +27,7 @@ Turn on more logging with `RUST_LOG=info` (the Docker image's default) or `RUST_
 - **Container is "unhealthy".** The image's health check asks the webhook module on port 8080. For `peer`, `history` or `music` alone, disable the health check or point it at the music module's `/health` on 8081. See [Docker and Compose](Docker-and-Compose).
 - **`listening outside loopback over plain HTTP` warning.** Expected inside a container (`0.0.0.0`); publish the port to `127.0.0.1` only.
 - **Permission denied reading `bot.toml`.** The container runs as uid 10001; the mounted file must be readable for it (`chmod 644`, or ownership).
-- **`peer`, `history` or `music` is not a command.** These modules ship with the next release; release 0.1.1 has `webhook` only.
+- **`peer`, `history` or `music` is not a command.** These modules need release 0.2.0 or newer; release 0.1.1 had `webhook` only.
 
 ## Webhook
 

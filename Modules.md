@@ -2,7 +2,7 @@
 
 mumbot is one bot built from modules. Each module is a job the bot does while it is online; you choose which ones run. Several modules in one process share **one Mumble connection**: one bot user, one client certificate, one reconnect loop.
 
-> `mumbot run`, `[modules]` and the `peer`, `history` and `music` modules ship with the next release. Release 0.1.1 has `mumbot webhook` only.
+> `mumbot run`, `[modules]` and the `peer`, `history` and `music` modules are available since release 0.2.0. Release 0.1.1 had `mumbot webhook` only.
 
 | Module | What it does | Needs in `bot.toml` | Page |
 |---|---|---|---|
