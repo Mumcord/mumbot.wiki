@@ -33,7 +33,7 @@ The examples harden the container: `read_only: true`, `cap_drop: [ALL]`, `no-new
 ```yaml
 services:
   mumbot:
-    image: ghcr.io/mumcord/mumbot:0.2.0
+    image: ghcr.io/mumcord/mumbot:0.2.1
     restart: unless-stopped
     environment:
       SERVER_PASSWORD: ${SERVER_PASSWORD:-}
@@ -66,7 +66,7 @@ Three services: a Mumble server, the mumpeer relay and the peer bot sharing the 
       - mumpeer-data:/var/lib/mumpeer
 
   mumbot:
-    image: ghcr.io/mumcord/mumbot:0.2.0
+    image: ghcr.io/mumcord/mumbot:0.2.1
     command: ["peer"]
     network_mode: "service:mumpeer"
     environment:
@@ -92,7 +92,7 @@ Every step, including how to read the server's certificate fingerprint: [example
 ```yaml
 services:
   mumbot:
-    image: ghcr.io/mumcord/mumbot:0.2.0
+    image: ghcr.io/mumcord/mumbot:0.2.1
     command: ["history"]
     restart: unless-stopped
     environment:
@@ -123,7 +123,7 @@ database = "/data/history.sqlite3"
 ```yaml
 services:
   mumbot:
-    image: ghcr.io/mumcord/mumbot:0.2.0
+    image: ghcr.io/mumcord/mumbot:0.2.1
     command: ["music"]
     ports:
       - "127.0.0.1:8081:8081"
@@ -142,7 +142,7 @@ With `[music] listen = "0.0.0.0:8081"` and `media_dir = "/media"` in `bot.toml`.
 ```yaml
 services:
   mumbot:
-    image: ghcr.io/mumcord/mumbot:0.2.0
+    image: ghcr.io/mumcord/mumbot:0.2.1
     command: ["run"]
     environment:
       MUMBOT_MODULES: webhook,history

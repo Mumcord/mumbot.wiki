@@ -15,6 +15,9 @@ Yes, since 0.2.0: `mumbot run --modules webhook,history,music` or `[modules] ena
 **Which release has which module?**
 Release 0.1.1 was webhook and test bot in one build. Release 0.2.0 added `peer`, `history`, `music`, `mumbot run`, `[voice]` and the separate tester build. See the [changelog](https://github.com/Mumcord/mumbot/blob/main/CHANGELOG.md).
 
+**Why does the peer bot refuse guests (`denied`)?**
+Since 0.2.1 the peer module hands out relay tokens only to registered users (`[peer] registered_only = true`). Certificates are free to create, so unregistered guests could otherwise pair their own sessions and use the relay as a bandwidth tunnel. Register the user on the Mumble server. Only set `registered_only = false` on a server where every guest is trusted. Group-based access is planned: [mumbot#31](https://github.com/Mumcord/mumbot/issues/31). See [Peer](Peer#who-gets-tokens).
+
 **Does the history bot record private messages or voice?**
 Never. Only channel messages of the channels you list, kept at most 7 days and at most 5000 per channel by default. Its comment tells everyone. See [History](History).
 

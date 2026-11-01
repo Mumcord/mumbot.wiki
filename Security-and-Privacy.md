@@ -30,7 +30,12 @@ What mumbot protects, what it does not (yet), and what you have to take care of.
 
 - Requires a pinned server certificate and refuses any other server.
 - The relay's API secret (32+ characters) lives in a private file or `MUMBOT_PEER_API_SECRET`, never in `bot.toml`.
-- Over `https` the relay API's certificate is pinned with `api_fp`; plain `http` to another host logs a warning.
+- Over `https` the relay API's certificate is pinned with `api_fp`; see below for plain `http`.
+- Since 0.2.1 only registered users get relay tokens, as requester and as peer (`registered_only = true`). Setting it to `false` lets guests in and risks the relay becoming a bandwidth tunnel; the bot warns at start.
+- Since 0.2.1 token requests are also limited per certificate (`cert_requests_per_minute`, `max_pairs_per_cert`), so reconnecting with the same certificate does not reset the budget.
+- Since 0.2.1 plain `http` to a relay on another host stops the bot unless `allow_insecure_http = true`; an API secret with control characters or a secret file others can read is refused.
+- The relay drops a certificate only when its last session leaves.
+- Group-based access is planned: [mumbot#31](https://github.com/Mumcord/mumbot/issues/31).
 - Hands out short-lived relay tokens only; it never sees or relays voice.
 
 ## History: privacy defaults

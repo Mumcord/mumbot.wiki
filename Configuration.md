@@ -65,8 +65,12 @@ One `[[keys]]` block per caller, at least one:
 | `api_url` | required | Base URL of the mumpeer relay's API, for example `"http://127.0.0.1:7480"`. |
 | `api_secret_file` | none | File with the API secret on its first line. `MUMBOT_PEER_API_SECRET` wins when set; one of both is required, at least 32 characters. |
 | `api_fp` | none | SHA-256 of the relay API's TLS certificate. Required for `https`. |
+| `allow_insecure_http` | `false` | Allows plain `http` to a relay on another host anyway, for example inside a private container network; logs a warning. Without it the bot stops. Since 0.2.1. |
+| `registered_only` | `true` | Only registered users get relay tokens. `false` lets guests in and logs a warning at start. **Risk:** anyone can then use the relay as a bandwidth tunnel. Since 0.2.1. |
+| `cert_requests_per_minute` | `10` | Token requests per certificate and minute, across all its sessions (besides 6 per session). At least 1. Since 0.2.1. |
+| `max_pairs_per_cert` | `4` | Open relay pairs per certificate. At least 1. Since 0.2.1. |
 
-Also needs `server.server_cert_sha256`. See [Peer](Peer).
+Also needs `server.server_cert_sha256`. See [Peer](Peer). Group-based access is planned: [mumbot#31](https://github.com/Mumcord/mumbot/issues/31).
 
 ## `[history]`: the history module
 

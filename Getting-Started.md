@@ -38,7 +38,7 @@ chmod 644 bot.toml
 
 docker run -d --name mumbot -p 127.0.0.1:8080:8080 \
   -v "$PWD/bot.toml:/config/bot.toml:ro" -v mumbot-data:/data \
-  ghcr.io/mumcord/mumbot:0.2.0
+  ghcr.io/mumcord/mumbot:0.2.1
 
 curl -s -H "X-API-Key: $KEY" http://127.0.0.1:8080/channels   # find the channel id
 curl -s -X POST http://127.0.0.1:8080/message -H "X-API-Key: $KEY" \
@@ -53,9 +53,9 @@ No server at hand? [Docker and Compose](Docker-and-Compose) has a setup that sta
 ## Binary
 
 ```bash
-curl -LO https://github.com/Mumcord/mumbot/releases/download/v0.2.0/mumbot-0.2.0-linux-x86_64.tar.gz
-curl -LO https://github.com/Mumcord/mumbot/releases/download/v0.2.0/SHA256SUMS
-sha256sum -c SHA256SUMS --ignore-missing && tar xzf mumbot-0.2.0-linux-x86_64.tar.gz
+curl -LO https://github.com/Mumcord/mumbot/releases/download/v0.2.1/mumbot-0.2.1-linux-x86_64.tar.gz
+curl -LO https://github.com/Mumcord/mumbot/releases/download/v0.2.1/SHA256SUMS
+sha256sum -c SHA256SUMS --ignore-missing && tar xzf mumbot-0.2.1-linux-x86_64.tar.gz
 ./mumbot webhook --config bot.toml
 ```
 
