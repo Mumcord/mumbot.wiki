@@ -14,6 +14,7 @@
 - [Peer](Peer)
 - [History](History)
 - [Music](Music)
+- [Plugins](Plugins)
 
 **Testing**
 

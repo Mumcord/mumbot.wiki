@@ -2,7 +2,7 @@
 
 ## Build and checks
 
-    cargo build --release                  # Rust 1.90+, CMake (builds Opus)
+    cargo build --release                  # Rust 1.97+, CMake (builds Opus)
     cargo build --release --features tester   # tester build
     cargo fmt --check
     cargo clippy --all-targets -- -D warnings && cargo test                                      # main build

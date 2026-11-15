@@ -11,13 +11,13 @@ Rules for the whole file:
 - Values do not expand environment variables. Only the connect password has an environment fallback (`SERVER_PASSWORD`).
 - `bot.toml` holds API keys and passwords: keep it private and never commit it.
 
-> `[modules]`, `[peer]`, `[history]`, `[music]` and `[voice]` take effect since release 0.2.0. Release 0.1.1 knew `[server]`, `[http]`, `[[keys]]` and `[[token]]`.
+> `[modules]`, `[peer]`, `[history]`, `[music]` and `[voice]` came with release 0.2.0, `[plugins]` with 0.3.0, `server.avatar` and the peer keys `allowed_groups`, `group_channel` and `max_cameras_per_channel` with 0.5.0. Release 0.1.1 knew `[server]`, `[http]`, `[[keys]]` and `[[token]]`.
 
 ## `[modules]`: which modules `mumbot run` starts (optional)
 
 | Key | Type | Default | Meaning |
 |---|---|---|---|
-| `enabled` | list of `"webhook"`, `"peer"`, `"history"`, `"music"` | `[]` | Modules for `mumbot run`. `--modules`, `MUMBOT_MODULES` and the single-module commands replace it. Only the sections of the chosen modules are checked. |
+| `enabled` | list of `"webhook"`, `"peer"`, `"history"`, `"music"`, `"plugins"` | `[]` | Modules for `mumbot run`. `--modules`, `MUMBOT_MODULES` and the single-module commands replace it. Only the sections of the chosen modules are checked. |
 
 ## `[server]`: the Mumble server and the bot's identity
 
@@ -30,8 +30,9 @@ Rules for the whole file:
 | `channel` | string | root channel | Channel to join at login: a name (`Lobby`) or a path (`Root/Ops/Alerts`). |
 | `password` | string | none | Connect password. Prefer the `SERVER_PASSWORD` environment variable. |
 | `data_dir` | path | `MUMBOT_DATA`, else `MUMCORD_BOT_DATA`, else `$XDG_DATA_HOME/mumbot`, else `~/.local/share/mumbot` | Folder for the client certificate (and the history database). Docker: `/data` on a volume. |
-| `server_cert_sha256` | string | none | SHA-256 of the server's certificate (64 hex digits, colons allowed). Required with `peer`, optional with `history` and `music`; a server with another certificate is refused. Rejected when `webhook` runs without `peer` or `history`. |
+| `server_cert_sha256` | string | none | SHA-256 of the server's certificate (64 hex digits, colons allowed). Required with `peer` and `plugins`, optional with `history` and `music`; a server with another certificate is refused. Rejected when `webhook` runs without `peer`, `history` or `plugins`. |
 | `superuser` | boolean | `false` | Log in as `SuperUser` with `SUPERUSER_PASSWORD`. Local test servers only. |
+| `avatar` | string | none | The bot's avatar: an `https` image URL or a base64 string of a PNG or JPEG (no file path, no plain `http`). Loaded once at startup (10 s timeout, at most 2 MiB), checked, scaled to Mumble's 600 x 60 pixel limit and set as the bot's user texture. If that fails the bot logs a warning and runs without an avatar until the next start. |
 
 ## `[http]` and `[[keys]]`: the webhook module
 
@@ -65,12 +66,15 @@ One `[[keys]]` block per caller, at least one:
 | `api_url` | required | Base URL of the mumpeer relay's API, for example `"http://127.0.0.1:7480"`. |
 | `api_secret_file` | none | File with the API secret on its first line. `MUMBOT_PEER_API_SECRET` wins when set; one of both is required, at least 32 characters. |
 | `api_fp` | none | SHA-256 of the relay API's TLS certificate. Required for `https`. |
-| `allow_insecure_http` | `false` | Allows plain `http` to a relay on another host anyway, for example inside a private container network; logs a warning. Without it the bot stops. Since 0.2.1. |
-| `registered_only` | `true` | Only registered users get relay tokens. `false` lets guests in and logs a warning at start. **Risk:** anyone can then use the relay as a bandwidth tunnel. Since 0.2.1. |
-| `cert_requests_per_minute` | `10` | Token requests per certificate and minute, across all its sessions (besides 6 per session). At least 1. Since 0.2.1. |
-| `max_pairs_per_cert` | `4` | Open relay pairs per certificate. At least 1. Since 0.2.1. |
+| `allow_insecure_http` | `false` | Allows plain `http` to a relay on another host anyway, for example inside a private container network; logs a warning. Without it the bot stops. |
+| `registered_only` | `true` | Only registered users get relay tokens. `false` lets guests in and logs a warning at start. **Risk:** anyone can then use the relay as a bandwidth tunnel. |
+| `cert_requests_per_minute` | `10` | Token requests per certificate and minute, across all its sessions (besides 6 per session). At least 1. |
+| `max_pairs_per_cert` | `4` | Open relay pairs per certificate. At least 1. |
+| `allowed_groups` | none | Instead of every registered user, only the members of these Mumble groups get tokens (both users of a pair). The bot reads the members through an ACL query, which a standard server answers only for people with the **Write** permission on `group_channel`; without it, or with a group the channel does not define, the bot refuses to start. |
+| `group_channel` | `Root` | Channel whose ACL defines `allowed_groups`. |
+| `max_cameras_per_channel` | `9` | Cameras one channel may run at the same time; one more gets `room-full`. At least 1. |
 
-Also needs `server.server_cert_sha256`. See [Peer](Peer). Group-based access is planned: [mumbot#31](https://github.com/Mumcord/mumbot/issues/31).
+Also needs `server.server_cert_sha256`. See [Peer](Peer).
 
 ## `[history]`: the history module
 
@@ -102,6 +106,20 @@ See [History](History).
 `[music.urls]`: `enabled` (`false`), `allow_hosts` (`[]`, `"*.example.com"` allows subdomains; required when enabled), `allow_private` (`false`), `timeout_secs` (`20`).
 
 `[[music.keys]]`: `key`, `label`, `channels`, like `[[keys]]`, at least one. The channels are the ones the key may play into. See [Music](Music).
+
+## `[plugins]`: the plugins module
+
+One `[[plugins.announce]]` entry per suggested plugin, 1 to 8 entries, in the order Mumcord shows them. Needs `server.server_cert_sha256` and a registered bot user. The whole announcement must fit into 1000 bytes; everything is checked at start.
+
+| Key | Meaning |
+|---|---|
+| `id` | Plugin id from its manifest: 3 to 32 characters (lowercase letters, digits, `-`), starting with a letter. Each id once. |
+| `min` | Lowest version the community uses, `MAJOR.MINOR.PATCH`. |
+| `source` | `official`, or the `https://` address of a third-party repository's `index.json`. |
+| `key` | The third-party repository's minisign public key. Required for a third-party source, not allowed for `official`. |
+| `for` | What the community uses the plugin for, 1 to 40 characters, shown to users. |
+
+See [Plugins](Plugins).
 
 ## `[voice]`: voice bitrate
 

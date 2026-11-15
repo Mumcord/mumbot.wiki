@@ -8,18 +8,19 @@
 
 mumbot is one small binary (or Docker image) with headless bots for [Mumble](https://www.mumble.info/) voice chat. It is built from **modules**: run one, or several together as one bot user on one connection. Every bot logs in with its own client certificate, exactly like a person with a Mumble client, so it works with **any unmodified, standard Mumble server**: no server plugin, no server config change, no protocol extension.
 
-mumbot comes from the makers of [Mumcord](https://github.com/Mumcord/mumcord/wiki), a modern Mumble client. You do not need Mumcord to use it; the `peer` and `history` modules add features for Mumcord users.
+mumbot comes from the makers of [Mumcord](https://github.com/Mumcord/mumcord/wiki), a modern Mumble client. You do not need Mumcord to use it; the `peer`, `history` and `plugins` modules add features for Mumcord users.
 
-> **Release status.** Release 0.2.1 is current: webhook, `peer`, `history` and `music` modules, `mumbot run`, `[voice]` settings and the separate `mumbot` and `mumbot-tester` builds.
+> **Release status.** Release 0.6.0 is current: the `webhook`, `peer`, `history`, `music` and `plugins` modules, `mumbot run`, `[voice]` settings, the separate `mumbot` and `mumbot-tester` builds and a CycloneDX SBOM with every release. What changed in each release: the [changelog](https://github.com/Mumcord/mumbot/blob/main/CHANGELOG.md).
 
 ## Modules
 
 | Module | What it does | Build | Page |
 |---|---|---|---|
 | `webhook` | Monitoring, CI or a script sends one HTTP request with an API key; the bot posts it into a channel. | main + tester | [Webhook](Webhook) |
-| `peer` | Connects the server to a [mumpeer](https://github.com/Mumcord/mumpeer) relay: announces it to Mumcord clients and hands out short-lived relay tokens. | main + tester | [Peer](Peer) |
+| `peer` | Connects the server to a [mumpeer](https://github.com/Mumcord/mumpeer) relay: announces it to Mumcord clients, hands out short-lived relay tokens and sets up screen-share, camera and plugin-data broadcasts on the relay. | main + tester | [Peer](Peer) |
 | `history` | Records the chat of the channels you choose and hands it to Mumcord clients that were offline. | main + tester | [History](History) |
 | `music` | Plays MP3s as voice into a channel, with a queue, skip, stop and volume over an HTTP API. | main + tester | [Music](Music) |
+| `plugins` | Suggests the Mumcord plugins your community uses to every Mumcord client that joins. | main + tester | [Plugins](Plugins) |
 | Test bot | A scripted second participant for automated tests: chat, user state, admin steps, checks, voice. | tester only | [Tester and CI](Tester-and-CI) |
 
 How to combine them: [Modules](Modules).

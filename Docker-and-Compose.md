@@ -4,12 +4,12 @@
 
 | Image | Contains |
 |---|---|
-| `ghcr.io/mumcord/mumbot:<version>` | The main build: `webhook`, `peer`, `history`, `music`. |
+| `ghcr.io/mumcord/mumbot:<version>` | The main build: `webhook`, `peer`, `history`, `music`, `plugins`. |
 | `ghcr.io/mumcord/mumbot-tester:<version>` | The same plus the test bot. |
 
 - Multi-arch (`linux/amd64`, `linux/arm64`), runs as uid 10001.
 - `MUMBOT_CONFIG=/config/bot.toml`, `MUMBOT_DATA=/data`, `RUST_LOG=info`.
-- Entrypoint `mumbot`, default command `webhook`. Set the command to `peer`, `history`, `music` or `run` for other modules.
+- Entrypoint `mumbot`, default command `webhook`. Set the command to `peer`, `history`, `music`, `plugins` or `run` for other modules.
 - Health check: `GET http://127.0.0.1:8080/health` (the webhook module). Disable or replace it when the webhook module does not run.
 - Keep `/data` on a volume: it holds the bot's client certificate (its identity) and the history database.
 
@@ -21,9 +21,10 @@ All in [`examples/`](https://github.com/Mumcord/mumbot/tree/main/examples), each
 |---|---|
 | [`webhook/`](https://github.com/Mumcord/mumbot/tree/main/examples/webhook) | Run the webhook bot against the Mumble server you already have. |
 | [`webhook-with-server/`](https://github.com/Mumcord/mumbot/tree/main/examples/webhook-with-server) | Try everything on one machine: bot plus a standard Mumble server. |
-| [`peer-with-relay/`](https://github.com/Mumcord/mumbot/tree/main/examples/peer-with-relay) | Peer bot with a mumpeer relay (`ghcr.io/mumcord/mumpeer:0.1.0`) and a standard Mumble server. |
+| [`peer-with-relay/`](https://github.com/Mumcord/mumbot/tree/main/examples/peer-with-relay) | Peer bot with a mumpeer relay (`ghcr.io/mumcord/mumpeer:0.3.0`) and a standard Mumble server. |
 | [`history/`](https://github.com/Mumcord/mumbot/tree/main/examples/history) | History bot against the Mumble server you already have. |
 | [`music/`](https://github.com/Mumcord/mumbot/tree/main/examples/music) | Music bot with a read-only media folder. |
+| [`webhook-and-history/`](https://github.com/Mumcord/mumbot/tree/main/examples/webhook-and-history) | Two modules in one bot (`command: ["run"]`): the config's `[modules]` list decides what runs. |
 | [`ci-test-bot/`](https://github.com/Mumcord/mumbot/tree/main/examples/ci-test-bot) | A throwaway server plus the tester image for CI. |
 
 The examples harden the container: `read_only: true`, `cap_drop: [ALL]`, `no-new-privileges`, ports published to `127.0.0.1` only. Secrets come from the git-ignored `.env`.
@@ -33,7 +34,7 @@ The examples harden the container: `read_only: true`, `cap_drop: [ALL]`, `no-new
 ```yaml
 services:
   mumbot:
-    image: ghcr.io/mumcord/mumbot:0.2.1
+    image: ghcr.io/mumcord/mumbot:0.6.0
     restart: unless-stopped
     environment:
       SERVER_PASSWORD: ${SERVER_PASSWORD:-}
@@ -55,7 +56,7 @@ Three services: a Mumble server, the mumpeer relay and the peer bot sharing the 
 
 ```yaml
   mumpeer:
-    image: ghcr.io/mumcord/mumpeer:0.1.0
+    image: ghcr.io/mumcord/mumpeer:0.3.0
     environment:
       MUMPEER_API_SECRET: ${PEER_API_SECRET:?set PEER_API_SECRET in .env}
     ports:
@@ -66,7 +67,7 @@ Three services: a Mumble server, the mumpeer relay and the peer bot sharing the 
       - mumpeer-data:/var/lib/mumpeer
 
   mumbot:
-    image: ghcr.io/mumcord/mumbot:0.2.1
+    image: ghcr.io/mumcord/mumbot:0.6.0
     command: ["peer"]
     network_mode: "service:mumpeer"
     environment:
@@ -92,7 +93,7 @@ Every step, including how to read the server's certificate fingerprint: [example
 ```yaml
 services:
   mumbot:
-    image: ghcr.io/mumcord/mumbot:0.2.1
+    image: ghcr.io/mumcord/mumbot:0.6.0
     command: ["history"]
     restart: unless-stopped
     environment:
@@ -123,7 +124,7 @@ database = "/data/history.sqlite3"
 ```yaml
 services:
   mumbot:
-    image: ghcr.io/mumcord/mumbot:0.2.1
+    image: ghcr.io/mumcord/mumbot:0.6.0
     command: ["music"]
     ports:
       - "127.0.0.1:8081:8081"
@@ -142,7 +143,7 @@ With `[music] listen = "0.0.0.0:8081"` and `media_dir = "/media"` in `bot.toml`.
 ```yaml
 services:
   mumbot:
-    image: ghcr.io/mumcord/mumbot:0.2.1
+    image: ghcr.io/mumcord/mumbot:0.6.0
     command: ["run"]
     environment:
       MUMBOT_MODULES: webhook,history

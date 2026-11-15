@@ -49,7 +49,7 @@ Mumcord's end-to-end and smoke tests play a second user with this bot. It moves 
 
 Mumcord uses a **pinned release** of this bot, not a copy of the code:
 
-- `scripts/mumbot.env` in the Mumcord repository holds the version (currently 0.2.0) and the SHA256 of every release archive (from the release's `SHA256SUMS`).
+- `scripts/mumbot.env` in the Mumcord repository holds the pinned version and the SHA256 of every release archive (from the release's `SHA256SUMS`).
 - `scripts/fetch-mumbot.sh <linux-x86_64|linux-aarch64|windows-x86_64|macos-universal> <dest>` downloads the archive, checks the hash and unpacks the binary. Archives are cached in `~/.cache/mumbot`.
 - **E2E:** the build step fetches the Linux x86_64 binary next to the app binaries, and the test container exports `MUMCORD_TESTENV_DIR` (where the test server's `.env` with the SuperUser password lives) and `MUMCORD_BOT_DATA` (where the bot keeps its certificates).
 - **Smoke test:** each CI job fetches the binary for its own platform and passes it to `smoke.sh --bot`.

@@ -1,6 +1,6 @@
 # History module
 
-> Available since release 0.2.0.
+> Available since release 0.2.0. Locked-channel protection since 0.5.0.
 
 Mumble servers keep no chat history: whoever was offline misses what was said. Mumcord clients fill those gaps among each other with **history sync**, but only while someone who saw the messages is online. The history module is that someone, around the clock. It records the chat of the channels you choose and answers Mumcord's history sync requests exactly like a Mumcord client with "Share my channel history" switched on. Nothing is installed or changed on the server.
 
@@ -59,3 +59,7 @@ The bot follows Mumcord's own rules:
 Official Mumble clients never ask, so they see the bot as an ordinary user with a comment.
 
 Docker setup: [Docker and Compose](Docker-and-Compose#history).
+
+## Locked channels
+
+A channel is locked when it or a parent restricts entering (a channel password or an ACL that denies Enter). On a standard server everyone may listen to such a channel by default, so listening must not be enough to get its history: only people inside a locked channel get it, checked again before messages are sent. With channel passwords in `[[token]]`, the bot also asks Mumcord for a password proof and answers only while the server confirms that its own password is still current. To share a password channel's history, let the bot sit in it (`server.channel`). Older Mumcord versions do not answer the proof and get no history from a bot with passwords. Details: [docs/history.md](https://github.com/Mumcord/mumbot/blob/main/docs/history.md#locked-channels).

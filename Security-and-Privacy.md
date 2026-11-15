@@ -15,6 +15,7 @@ What mumbot protects, what it does not (yet), and what you have to take care of.
 | Module | Checks the server certificate? |
 |---|---|
 | `peer` | Always: `server.server_cert_sha256` is required; any other certificate is refused. |
+| `plugins` | Always: `server.server_cert_sha256` is required. |
 | `history` | When `server_cert_sha256` is set. Set it: the bot hands out recorded chat. |
 | `music` | When `server_cert_sha256` is set. |
 | `webhook` (alone) | No. Run it on the same host or a trusted network as the server, or over a VPN. Pinning is planned. |
@@ -31,11 +32,13 @@ What mumbot protects, what it does not (yet), and what you have to take care of.
 - Requires a pinned server certificate and refuses any other server.
 - The relay's API secret (32+ characters) lives in a private file or `MUMBOT_PEER_API_SECRET`, never in `bot.toml`.
 - Over `https` the relay API's certificate is pinned with `api_fp`; see below for plain `http`.
-- Since 0.2.1 only registered users get relay tokens, as requester and as peer (`registered_only = true`). Setting it to `false` lets guests in and risks the relay becoming a bandwidth tunnel; the bot warns at start.
-- Since 0.2.1 token requests are also limited per certificate (`cert_requests_per_minute`, `max_pairs_per_cert`), so reconnecting with the same certificate does not reset the budget.
-- Since 0.2.1 plain `http` to a relay on another host stops the bot unless `allow_insecure_http = true`; an API secret with control characters or a secret file others can read is refused.
+- Only registered users get relay tokens by default, as requester and as peer (`registered_only = true`). Setting it to `false` lets guests in and risks the relay becoming a bandwidth tunnel; the bot warns at start.
+- Token requests are also limited per certificate (`cert_requests_per_minute`, `max_pairs_per_cert`), so reconnecting with the same certificate does not reset the budget.
+- Plain `http` to a relay on another host stops the bot unless `allow_insecure_http = true`; an API secret with control characters or a secret file others can read is refused.
 - The relay drops a certificate only when its last session leaves.
-- Group-based access is planned: [mumbot#31](https://github.com/Mumcord/mumbot/issues/31).
+- `allowed_groups` limits tokens to the members of chosen server groups; the bot never falls back to allowing everyone, and refuses to start when it cannot read the groups.
+- Broadcasts (screen share, camera, plugin data) check that sender and viewer are allowed, in the same channel and have a certificate; per-session rate limits and per-channel caps apply. The relay sees only certificate hashes, and the media is end-to-end encrypted.
+- The module refuses to start when its bot user is not registered.
 - Hands out short-lived relay tokens only; it never sees or relays voice.
 
 ## History: privacy defaults
@@ -44,8 +47,18 @@ What mumbot protects, what it does not (yet), and what you have to take care of.
 - Keeps messages **at most 7 days** (`retention_days`, 1 to 7) and **the newest 5000 per channel** (`max_messages_per_channel`).
 - The SQLite file is readable only by the bot's user; logs hold counts and errors, no texts, names or certificate hashes.
 - Its comment tells everyone what it records, for how long, and that private messages and voice are not recorded. This cannot be turned off.
-- Only people who currently receive a channel can load its history, and only from before they joined.
+- Only people who currently receive a channel can load its history, and only from before they joined. For locked channels (a password or an ACL that restricts entering) only people inside the channel get it, not people who merely listen; with channel passwords in the config the bot also asks for a password proof first (since 0.5.0).
 - Tell the people on your server that a bot records the channel chat. To delete everything, stop the bot and delete the database file with its `-wal` and `-shm` files.
+
+## Plugins
+
+- Requires a pinned server certificate and a registered bot user.
+- Only announces the configured list (up to 8 plugins); installs and downloads nothing and never learns what users do with the suggestion.
+- At most once a minute per client. Logs hold counts and errors only.
+
+## Releases
+
+- Every release carries `SHA256SUMS` and a CycloneDX SBOM per variant and platform (since 0.6.0).
 
 ## Music
 

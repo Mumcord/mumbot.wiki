@@ -2,16 +2,16 @@
 
 ## Main build or tester build?
 
-Since release 0.2.0, every release ships two variants. Both binaries are called `mumbot`; only the archive and image names differ.
+Every release ships two variants (since 0.2.0). Both binaries are called `mumbot`; only the archive and image names differ.
 
 | | **mumbot** (main) | **mumbot-tester** |
 |---|---|---|
-| Contains | The production modules `webhook`, `peer`, `history`, `music`. No test code. | The same plus the scripted test bot (test commands, voice checks, samples). |
+| Contains | The production modules `webhook`, `peer`, `history`, `music`, `plugins`. No test code. | The same plus the scripted test bot (test commands, voice checks, samples). |
 | Use it for | Bots on real servers. | Testing Mumble servers and clients in CI, against throwaway servers. |
 | Archive | `mumbot-<version>-<target>` | `mumbot-tester-<version>-<target>` |
 | Docker image | `ghcr.io/mumcord/mumbot:<version>` | `ghcr.io/mumcord/mumbot-tester:<version>` |
 
-Targets: `linux-x86_64` and `linux-aarch64` (static, `.tar.gz`), `windows-x86_64` (`.zip`), `macos-universal` (`.tar.gz`, Apple Silicon and Intel). Check downloads against `SHA256SUMS` from the same release. Images are multi-arch (`linux/amd64`, `linux/arm64`), run as a non-root user and have a health check on `/health`. Stable releases also get `latest`; pin a version tag.
+Targets: `linux-x86_64` and `linux-aarch64` (static, `.tar.gz`), `windows-x86_64` (`.zip`), `macos-universal` (`.tar.gz`, Apple Silicon and Intel). Check downloads against `SHA256SUMS` from the same release; the SBOMs (`*.cdx.json`) are listed there too. Images are multi-arch (`linux/amd64`, `linux/arm64`), run as a non-root user and have a health check on `/health`. Stable releases also get `latest`; pin a version tag.
 
 A test command such as `say` in the main build prints a pointer to the tester build and exits with code 2. `register` is in both builds.
 
@@ -38,7 +38,7 @@ chmod 644 bot.toml
 
 docker run -d --name mumbot -p 127.0.0.1:8080:8080 \
   -v "$PWD/bot.toml:/config/bot.toml:ro" -v mumbot-data:/data \
-  ghcr.io/mumcord/mumbot:0.2.1
+  ghcr.io/mumcord/mumbot:0.6.0
 
 curl -s -H "X-API-Key: $KEY" http://127.0.0.1:8080/channels   # find the channel id
 curl -s -X POST http://127.0.0.1:8080/message -H "X-API-Key: $KEY" \
@@ -53,9 +53,9 @@ No server at hand? [Docker and Compose](Docker-and-Compose) has a setup that sta
 ## Binary
 
 ```bash
-curl -LO https://github.com/Mumcord/mumbot/releases/download/v0.2.1/mumbot-0.2.1-linux-x86_64.tar.gz
-curl -LO https://github.com/Mumcord/mumbot/releases/download/v0.2.1/SHA256SUMS
-sha256sum -c SHA256SUMS --ignore-missing && tar xzf mumbot-0.2.1-linux-x86_64.tar.gz
+curl -LO https://github.com/Mumcord/mumbot/releases/download/v0.6.0/mumbot-0.6.0-linux-x86_64.tar.gz
+curl -LO https://github.com/Mumcord/mumbot/releases/download/v0.6.0/SHA256SUMS
+sha256sum -c SHA256SUMS --ignore-missing && tar xzf mumbot-0.6.0-linux-x86_64.tar.gz
 ./mumbot webhook --config bot.toml
 ```
 
@@ -63,12 +63,11 @@ Each archive holds `mumbot` (`mumbot.exe` on Windows) at the top level, next to 
 
 ## Running the other modules
 
-Since release 0.2.0:
-
 ```bash
 mumbot peer --config bot.toml
 mumbot history --config bot.toml
 mumbot music --config bot.toml
+mumbot plugins --config bot.toml
 mumbot run --config bot.toml --modules webhook,history   # several, one bot user
 ```
 
@@ -80,7 +79,7 @@ For CI, use the tester build (`ghcr.io/mumcord/mumbot-tester` or the `mumbot-tes
 
 ## From source
 
-Rust 1.90 or newer and CMake (the build compiles Opus, which the music module and the voice checks use):
+Rust 1.97 or newer and CMake (the build compiles Opus, which the music module and the voice checks use):
 
 ```bash
 git clone https://github.com/Mumcord/mumbot.git && cd mumbot

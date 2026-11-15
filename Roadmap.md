@@ -12,12 +12,14 @@ Source: [specs/roadmap.md](https://github.com/Mumcord/mumbot/blob/main/specs/roa
 | 3 | Modular bot and two release builds ([#5](https://github.com/Mumcord/mumbot/issues/5), [#16](https://github.com/Mumcord/mumbot/issues/16)) | Released (0.2.0) |
 | 4 | History module: records channel chat for Mumcord's history sync ([#2](https://github.com/Mumcord/mumbot/issues/2)) | Released (0.2.0) |
 | 5 | Music module: plays MP3s as voice over an HTTP API ([#3](https://github.com/Mumcord/mumbot/issues/3)) | Released (0.2.0) |
+| 6 | Plugins module: suggests the Mumcord plugins a community uses ([#20](https://github.com/Mumcord/mumbot/issues/20)) | Released (0.3.0) |
+| 7 | Peer module, access and broadcasts: `allowed_groups` ([#31](https://github.com/Mumcord/mumbot/issues/31)), screen-share, plugin-data and camera broadcasts, named refusal reasons ([#57](https://github.com/Mumcord/mumbot/issues/57)) | Released (0.5.0, 0.5.3) |
+| 8 | Release SBOMs ([#75](https://github.com/Mumcord/mumbot/issues/75)) and FreeBSD builds ([#64](https://github.com/Mumcord/mumbot/issues/64)) | Released (0.6.0) |
 
-Also on `main`: configurable voice bitrate ([#7](https://github.com/Mumcord/mumbot/issues/7)).
+Also released: configurable voice bitrate ([#7](https://github.com/Mumcord/mumbot/issues/7), 0.2.0), the bot avatar (`server.avatar`, 0.5.0), the bot hello that shows the bot as a bot in Mumcord (0.4.0) and the move to the `mumble-client-protocol` crate and the published Mumcord 0.9 crates (0.6.0). Current release: 0.6.0; see the [changelog](https://github.com/Mumcord/mumbot/blob/main/CHANGELOG.md).
 
 ## Open ideas
 
-- Webhook: send message cards ([#13](https://github.com/Mumcord/mumbot/issues/13)).
 - Interactive bot that reads chat and answers commands.
 - Text-to-speech or alert sounds.
 - Multi-server bot.

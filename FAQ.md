@@ -1,25 +1,34 @@
 # FAQ
 
 **Do I need to install anything on my Mumble server?**
-No. Every bot is an ordinary Mumble client with its own certificate. No plugin, no config change, no protocol extension. It works with any standard Mumble server (murmur / mumble-server); the `peer` and `history` modules need 1.4 or newer.
+No. Every bot is an ordinary Mumble client with its own certificate. No plugin, no config change, no protocol extension. It works with any standard Mumble server (murmur / mumble-server); the `peer`, `history` and `plugins` modules need 1.4 or newer (plugin data).
 
 **Do I need Mumcord?**
-No. The webhook and music modules work for everyone in any client. The `peer` and `history` modules serve Mumcord clients; official Mumble clients simply ignore them.
+No. The webhook and music modules work for everyone in any client. The `peer`, `history` and `plugins` modules serve Mumcord clients; official Mumble clients simply ignore them.
 
 **Main build or tester build?**
 The main build (`mumbot`, `ghcr.io/mumcord/mumbot`) for bots on real servers. The tester build (`mumbot-tester`, `ghcr.io/mumcord/mumbot-tester`) adds the scripted test bot for CI. Both binaries are called `mumbot`. See [Getting started](Getting-Started).
 
 **Can I run several modules at once?**
-Yes, since 0.2.0: `mumbot run --modules webhook,history,music` or `[modules] enabled = [...]`. They share one connection and appear as one bot user. See [Modules](Modules).
+Yes: `mumbot run --modules webhook,history,music` or `[modules] enabled = [...]`. They share one connection and appear as one bot user. See [Modules](Modules).
 
 **Which release has which module?**
-Release 0.1.1 was webhook and test bot in one build. Release 0.2.0 added `peer`, `history`, `music`, `mumbot run`, `[voice]` and the separate tester build. See the [changelog](https://github.com/Mumcord/mumbot/blob/main/CHANGELOG.md).
+Release 0.1.1 was webhook and test bot in one build. Release 0.2.0 added `peer`, `history`, `music`, `mumbot run`, `[voice]` and the separate tester build; 0.3.0 added `plugins`. Later releases extended `peer` (broadcasts, groups) and added the bot avatar and SBOMs. See the [changelog](https://github.com/Mumcord/mumbot/blob/main/CHANGELOG.md).
 
 **Why does the peer bot refuse guests (`denied`)?**
-Since 0.2.1 the peer module hands out relay tokens only to registered users (`[peer] registered_only = true`). Certificates are free to create, so unregistered guests could otherwise pair their own sessions and use the relay as a bandwidth tunnel. Register the user on the Mumble server. Only set `registered_only = false` on a server where every guest is trusted. Group-based access is planned: [mumbot#31](https://github.com/Mumcord/mumbot/issues/31). See [Peer](Peer#who-gets-tokens).
+By default the peer module hands out relay tokens only to registered users (`[peer] registered_only = true`). Certificates are free to create, so unregistered guests could otherwise pair their own sessions and use the relay as a bandwidth tunnel. Register the user on the Mumble server. Only set `registered_only = false` on a server where every guest is trusted. To allow only members of chosen server groups instead, use `allowed_groups`. See [Peer](Peer#who-gets-tokens).
+
+**Which Rust version do I need to build mumbot?**
+Rust 1.97 or newer (since 0.6.0; before it was 1.90) and CMake. The release binaries and Docker images are not affected.
+
+**Is there a software bill of materials?**
+Yes. Every release carries a CycloneDX 1.5 JSON file per variant and platform (`<variant>-<version>-<platform>.cdx.json`, also listed in `SHA256SUMS`) with the Rust crates and bundled C libraries (Opus, SQLite) in that binary. Since 0.6.0.
+
+**Can I give the bot an avatar?**
+Yes, with `server.avatar` (an `https` image URL or base64 PNG/JPEG). See [Configuration](Configuration).
 
 **Does the history bot record private messages or voice?**
-Never. Only channel messages of the channels you list, kept at most 7 days and at most 5000 per channel by default. Its comment tells everyone. See [History](History).
+Never. Only channel messages of the channels you list, kept at most 7 days and at most 5000 per channel by default. Its comment tells everyone. Chat of locked channels goes only to people inside them, not to listeners. See [History](History).
 
 **Can the history bot keep messages longer than 7 days?**
 No. Mumcord's history sync never asks for older messages, so a longer retention is not offered.
