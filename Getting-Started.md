@@ -38,7 +38,7 @@ chmod 644 bot.toml
 
 docker run -d --name mumbot -p 127.0.0.1:8080:8080 \
   -v "$PWD/bot.toml:/config/bot.toml:ro" -v mumbot-data:/data \
-  ghcr.io/mumcord/mumbot:0.6.0
+  ghcr.io/mumcord/mumbot:0.6.1
 
 curl -s -H "X-API-Key: $KEY" http://127.0.0.1:8080/channels   # find the channel id
 curl -s -X POST http://127.0.0.1:8080/message -H "X-API-Key: $KEY" \
