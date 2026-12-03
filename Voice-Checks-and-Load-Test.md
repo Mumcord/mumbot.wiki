@@ -2,7 +2,7 @@
 
 ## Voice checks
 
-The test bot sends and receives real Opus voice (same codec settings as the Mumcord client), over UDP with the TCP tunnel as fallback. Voice checks are in the tester build. `play` sends at the `[voice]` bitrate: `--bitrate`, `--frame-ms` or `MUMBOT_VOICE_BITRATE` (from the next release the default is 96000 bit/s instead of 40000, capped by the server's bandwidth limit).
+The test bot sends and receives real Opus voice (same codec settings as the Mumcord client), over UDP with the TCP tunnel as fallback. Voice checks are in the tester build. `play` sends at the `[voice]` bitrate: `--bitrate`, `--frame-ms` or `MUMBOT_VOICE_BITRATE` (default 96000 bit/s since 0.2.0, capped by the server's bandwidth limit).
 
 | Subcommand | Does | Prints |
 |---|---|---|
