@@ -22,6 +22,7 @@ The main build answers a test command with a pointer to the tester build and exi
 - Checks: `expect user`, `expect user-gone`, `expect message`, `expect denied`.
 - Voice: `play`, `record`, `expect-audio`, `game-context`.
 - `script`: several steps from stdin on one connection.
+- History tests (next release): `msg-edit`, `history-change`, `history-forge`.
 
 Details: [Test bot CLI](Test-Bot-CLI), [Voice checks and load test](Voice-Checks-and-Load-Test), full reference [docs/cli.md](https://github.com/Mumcord/mumbot/blob/main/docs/cli.md).
 

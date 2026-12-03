@@ -82,11 +82,33 @@ Also needs `server.server_cert_sha256`. See [Peer](Peer).
 |---|---|---|
 | `channels` | required | Channels to record (names, `Root/Paths` or ids); `["*"]` means every channel. Private messages never. |
 | `exclude` | `[]` | Channels never recorded; wins over `channels`. |
-| `retention_days` | `7` | Days a message is kept, 1 to 7. |
-| `max_messages_per_channel` | `5000` | Newest messages kept per channel, 1 to 100000. |
+| `retention_days` | `7` | Days a message is kept. Up to 0.6.1: 1 to 7. Next release: `0` = no time limit, otherwise 1 to 36500. |
+| `max_messages_per_channel` | `5000` | Newest messages kept per channel. Up to 0.6.1: 1 to 100000. Next release: `0` = any number, otherwise 1 to 100000000. |
 | `database` | `history.sqlite3` in the data folder | SQLite file, created readable only by the bot's user. One per server. |
 
-See [History](History).
+New in the next release (in `main` now):
+
+| Key | Default | Meaning |
+|---|---|---|
+| `read_back_days` | `0` | How many days back people may read, the same for everyone; `0` = everything the bot keeps, otherwise 1 to 36500. Limits reading, not keeping. |
+| `max_database_mb` | `0` | Size cap in MiB; `0` = no cap, otherwise at least 16. Over the cap the oldest messages of all channels are deleted. |
+| `backfill` | `true` | After downtime, ask Mumcord users for the messages the bot missed. `false`: never ask, ignore every answer. |
+| `record_images` | `true` | Record messages with inline pictures; each picture is stored once. `false`: only messages of at most 8 KB, as before. |
+| `search` | `true` | Keep a full-text index so Mumcord users can search what they may read. `false`: no index, searches refused. |
+| `unconfirmed_deletion_days` | `30` | 1 to 365. A message hidden because someone other than its author passed on its deletion is erased after this many days without the author's confirmation. |
+| `link` | `"relay"` | Fast link for Mumcord 0.11 and newer: `"relay"` (through a mumpeer relay that allows history, no open port), `"direct"` (UDP ports of `[history.direct]`), `"both"` or `"off"` (plugin data only). |
+| `max_requesters` | `8` | People served over the fast link at the same time, 1 to 64. |
+
+### `[history.direct]`: direct connections (next release)
+
+Required when `link` is `"direct"` or `"both"`.
+
+| Key | Default | Meaning |
+|---|---|---|
+| `addresses` | required | The public IP addresses (IPv4 and/or IPv6, 1 to 8) people reach the bot at; announced exactly as given. Behind a router: the router's public address. No host names, no `0.0.0.0` or `::`. |
+| `ports` | required | UDP port (`40000`) or range (`"40000-40007"`). One port per person connected directly at once, so make the range at least `max_requesters`. Open it in the firewall; in Docker publish it with the same numbers. |
+
+See [History](History) and the full reference [docs/configuration.md](https://github.com/Mumcord/mumbot/blob/main/docs/configuration.md#history-the-history-bot).
 
 ## `[music]`, `[music.urls]`, `[[music.keys]]`: the music module
 

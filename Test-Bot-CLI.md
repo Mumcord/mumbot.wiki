@@ -25,8 +25,9 @@ The main build answers a test subcommand with a pointer to the tester build and 
 | Expect (checks) | `expect user`, `expect user-gone`, `expect message`, `expect denied` |
 | Voice | `play`, `record`, `expect-audio`, `game-context` (see [Voice checks](Voice-Checks-and-Load-Test)) |
 | Script | `script` (steps from stdin), `sleep` |
+| History tests (next release) | `msg-edit` (send an edit or deletion notice for a message the bot sent), `history-change` (carry out a change on a stopped history bot's database file, no server needed), `history-forge` (play a dishonest history holder that serves invented change records, for Mumcord's edit and delete tests) |
 
-`expect user` checks: `--in`, `--muted`, `--deaf`, `--listening`, `--not-listening`, `--registered`, `--comment-contains`, `--has-avatar`, `--avatar-file`, `--cert-hash`. `expect message` checks: `--from`, `--contains`, `--private`, `--channel`.
+`expect user` checks: `--in`, `--muted`, `--deaf`, `--listening`, `--not-listening`, `--registered`, `--comment-contains`, `--has-avatar`, `--avatar-file`, `--cert-hash`. `expect message` checks: `--from`, `--contains`, `--private`, `--channel`. Next release: `wait-message --from` (and `Bot::wait_message`) also finds a message whose sender left right after sending it.
 
 ## Examples
 

@@ -44,10 +44,13 @@ What mumbot protects, what it does not (yet), and what you have to take care of.
 ## History: privacy defaults
 
 - Records **only the channels you list**, never private messages, never voice.
-- Keeps messages **at most 7 days** (`retention_days`, 1 to 7) and **the newest 5000 per channel** (`max_messages_per_channel`).
+- Keeps messages **7 days** (`retention_days`) and **the newest 5000 per channel** (`max_messages_per_channel`) by default. Up to 0.6.1 at most 7 days; from the next release both can be raised up to unlimited (`0`), with `read_back_days` for how far back people may read and `max_database_mb` as a size cap.
 - The SQLite file is readable only by the bot's user; logs hold counts and errors, no texts, names or certificate hashes.
 - Its comment tells everyone what it records, for how long, and that private messages and voice are not recorded. This cannot be turned off.
 - Only people who currently receive a channel can load its history, and only from before they joined. For locked channels (a password or an ACL that restricts entering) only people inside the channel get it, not people who merely listen; with channel passwords in the config the bot also asks for a password proof first (since 0.5.0).
+- Next release: search covers only what the person may read, and queries are never logged. Only the author's own certificate can edit or delete a message; a deletion passed on by someone else only hides the message until the author confirms it or `unconfirmed_deletion_days` pass.
+- Next release: after downtime the bot asks Mumcord users for missed messages and stores who supplied them. These are second-hand and unsigned; `backfill = false` turns it off.
+- Next release: the fast link is end-to-end encrypted and pinned to the certificates the server reports. In direct mode the bot binds a port only after an accepted offer, announces only the configured addresses, never asks a router for a port mapping, and only the asking person can connect.
 - Tell the people on your server that a bot records the channel chat. To delete everything, stop the bot and delete the database file with its `-wal` and `-shm` files.
 
 ## Plugins

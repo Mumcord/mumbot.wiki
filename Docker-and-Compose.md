@@ -119,6 +119,8 @@ channels = ["Lobby"]
 database = "/data/history.sqlite3"
 ```
 
+From the next release the bot stops cleanly on `docker stop` (exit code 0 within 5 seconds). For the fast link with `link = "direct"`, publish the UDP range of `[history.direct] ports` with the same numbers inside and outside, for example `- "40000-40007:40000-40007/udp"` under `ports:`; the default `link = "relay"` needs no published port. See [History](History#fast-link-relay-and-direct-next-release).
+
 ## Music
 
 ```yaml

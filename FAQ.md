@@ -28,10 +28,13 @@ Yes. Every release carries a CycloneDX 1.5 JSON file per variant and platform (`
 Yes, with `server.avatar` (an `https` image URL or base64 PNG/JPEG). See [Configuration](Configuration).
 
 **Does the history bot record private messages or voice?**
-Never. Only channel messages of the channels you list, kept at most 7 days and at most 5000 per channel by default. Its comment tells everyone. Chat of locked channels goes only to people inside them, not to listeners. See [History](History).
+Never. Only channel messages of the channels you list, kept 7 days and at most 5000 per channel by default. Its comment tells everyone. Chat of locked channels goes only to people inside them, not to listeners. See [History](History).
 
 **Can the history bot keep messages longer than 7 days?**
-No. Mumcord's history sync never asks for older messages, so a longer retention is not offered.
+Up to 0.6.1: no. From the next release (in `main` now): yes, up to forever (`retention_days = 0`, `max_messages_per_channel = 0`). Mumcord 0.11.0 and newer page back through everything the bot keeps; older Mumcord versions still get the last 7 days. `read_back_days` limits how far back people may read, `max_database_mb` caps the disk use. See [History](History#how-long-it-is-kept-next-release).
+
+**Does the history bot need an open port?**
+No. Over plugin data it needs nothing; for the fast link of Mumcord 0.11 (next release) the default is a mumpeer relay, with only outgoing connections. Only `link = "direct"` needs an open UDP port range. See [History](History#fast-link-relay-and-direct-next-release).
 
 **Can the music bot play YouTube, Spotify or radio streams?**
 No. Direct MP3 files only: from the media folder, an upload, or a URL from a host you allow.

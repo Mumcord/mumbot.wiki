@@ -44,6 +44,8 @@ Turn on more logging with `RUST_LOG=info` (the Docker image's default) or `RUST_
 - **`history: configured channel not found, skipped`.** A name in `channels` does not exist (yet). Channels are resolved at login; restart after creating one.
 - **Nothing recorded from another channel.** The bot needs the "Listen" permission there, and enough channel listeners if the server limits them.
 - **Official Mumble users see no history.** History sync is a Mumcord feature; official clients never ask.
+- **Mumcord 0.11 loads the history slowly (next release).** It falls back to plugin data when no fast link is possible: the relay does not list the use `history`, the bot is not registered (or not in the relay's `allowed_groups`), `link = "off"`, all `max_requesters` slots are busy, or with `link = "direct"` the UDP ports are not reachable. See [History](History#fast-link-relay-and-direct-next-release).
+- **The bot refuses to start with `link = "direct"`.** It needs a `[history.direct]` section with `addresses` and `ports`.
 
 ## Music
 
