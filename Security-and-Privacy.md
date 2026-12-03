@@ -44,7 +44,7 @@ What mumbot protects, what it does not (yet), and what you have to take care of.
 ## History: privacy defaults
 
 - Records **only the channels you list**, never private messages, never voice.
-- Keeps messages **7 days** (`retention_days`) and **the newest 5000 per channel** (`max_messages_per_channel`) by default. Up to 0.6.1 at most 7 days; from the next release both can be raised up to unlimited (`0`), with `read_back_days` for how far back people may read and `max_database_mb` as a size cap.
+- Keeps messages **7 days** (`retention_days`) and **the newest 5000 per channel** (`max_messages_per_channel`) by default. Up to 0.6.1 at most 7 days; since 0.7.0 both can be raised up to unlimited (`0`), with `read_back_days` for how far back people may read and `max_database_mb` as a size cap.
 - The SQLite file is readable only by the bot's user; logs hold counts and errors, no texts, names or certificate hashes.
 - Its comment tells everyone what it records, for how long, and that private messages and voice are not recorded. This cannot be turned off.
 - Only people who currently receive a channel can load its history, and only from before they joined. For locked channels (a password or an ACL that restricts entering) only people inside the channel get it, not people who merely listen; with channel passwords in the config the bot also asks for a password proof first (since 0.5.0).

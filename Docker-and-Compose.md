@@ -34,7 +34,7 @@ The examples harden the container: `read_only: true`, `cap_drop: [ALL]`, `no-new
 ```yaml
 services:
   mumbot:
-    image: ghcr.io/mumcord/mumbot:0.6.1
+    image: ghcr.io/mumcord/mumbot:0.7.0
     restart: unless-stopped
     environment:
       SERVER_PASSWORD: ${SERVER_PASSWORD:-}
@@ -67,7 +67,7 @@ Three services: a Mumble server, the mumpeer relay and the peer bot sharing the 
       - mumpeer-data:/var/lib/mumpeer
 
   mumbot:
-    image: ghcr.io/mumcord/mumbot:0.6.1
+    image: ghcr.io/mumcord/mumbot:0.7.0
     command: ["peer"]
     network_mode: "service:mumpeer"
     environment:
@@ -93,7 +93,7 @@ Every step, including how to read the server's certificate fingerprint: [example
 ```yaml
 services:
   mumbot:
-    image: ghcr.io/mumcord/mumbot:0.6.1
+    image: ghcr.io/mumcord/mumbot:0.7.0
     command: ["history"]
     restart: unless-stopped
     environment:
@@ -119,14 +119,14 @@ channels = ["Lobby"]
 database = "/data/history.sqlite3"
 ```
 
-From the next release the bot stops cleanly on `docker stop` (exit code 0 within 5 seconds). For the fast link with `link = "direct"`, publish the UDP range of `[history.direct] ports` with the same numbers inside and outside, for example `- "40000-40007:40000-40007/udp"` under `ports:`; the default `link = "relay"` needs no published port. See [History](History#fast-link-relay-and-direct-next-release).
+Since 0.7.0 the bot stops cleanly on `docker stop` (exit code 0 within 5 seconds). For the fast link with `link = "direct"`, publish the UDP range of `[history.direct] ports` with the same numbers inside and outside, for example `- "40000-40007:40000-40007/udp"` under `ports:`; the default `link = "relay"` needs no published port. See [History](History#fast-link-relay-and-direct-since-070).
 
 ## Music
 
 ```yaml
 services:
   mumbot:
-    image: ghcr.io/mumcord/mumbot:0.6.1
+    image: ghcr.io/mumcord/mumbot:0.7.0
     command: ["music"]
     ports:
       - "127.0.0.1:8081:8081"
@@ -145,7 +145,7 @@ With `[music] listen = "0.0.0.0:8081"` and `media_dir = "/media"` in `bot.toml`.
 ```yaml
 services:
   mumbot:
-    image: ghcr.io/mumcord/mumbot:0.6.1
+    image: ghcr.io/mumcord/mumbot:0.7.0
     command: ["run"]
     environment:
       MUMBOT_MODULES: webhook,history

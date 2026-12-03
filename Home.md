@@ -10,7 +10,7 @@ mumbot is one small binary (or Docker image) with headless bots for [Mumble](htt
 
 mumbot comes from the makers of [Mumcord](https://github.com/Mumcord/mumcord/wiki), a modern Mumble client. You do not need Mumcord to use it; the `peer`, `history` and `plugins` modules add features for Mumcord users.
 
-> **Release status.** Release 0.6.1 is current: the `webhook`, `peer`, `history`, `music` and `plugins` modules, `mumbot run`, `[voice]` settings, the separate `mumbot` and `mumbot-tester` builds and a CycloneDX SBOM with every release. The next release brings history v2 (see [History](History)). What changed in each release: the [changelog](https://github.com/Mumcord/mumbot/blob/main/CHANGELOG.md).
+> **Release status.** Release 0.7.0 is current: the `webhook`, `peer`, `history`, `music` and `plugins` modules, `mumbot run`, `[voice]` settings, the separate `mumbot` and `mumbot-tester` builds and a CycloneDX SBOM with every release. Since 0.7.0 it includes history v2 (see [History](History)). What changed in each release: the [changelog](https://github.com/Mumcord/mumbot/blob/main/CHANGELOG.md).
 
 ## Modules
 
@@ -18,7 +18,7 @@ mumbot comes from the makers of [Mumcord](https://github.com/Mumcord/mumcord/wik
 |---|---|---|---|
 | `webhook` | Monitoring, CI or a script sends one HTTP request with an API key; the bot posts it into a channel. | main + tester | [Webhook](Webhook) |
 | `peer` | Connects the server to a [mumpeer](https://github.com/Mumcord/mumpeer) relay: announces it to Mumcord clients, hands out short-lived relay tokens and sets up screen-share, camera and plugin-data broadcasts on the relay. | main + tester | [Peer](Peer) |
-| `history` | Records the chat of the channels you choose and hands it to Mumcord clients that were offline; next release: longer retention, pictures, search, edits and deletions, backfill after downtime, fast link. | main + tester | [History](History) |
+| `history` | Records the chat of the channels you choose and hands it to Mumcord clients that were offline since 0.7.0: longer retention, pictures, search, edits and deletions, backfill after downtime, fast link. | main + tester | [History](History) |
 | `music` | Plays MP3s as voice into a channel, with a queue, skip, stop and volume over an HTTP API. | main + tester | [Music](Music) |
 | `plugins` | Suggests the Mumcord plugins your community uses to every Mumcord client that joins. | main + tester | [Plugins](Plugins) |
 | Test bot | A scripted second participant for automated tests: chat, user state, admin steps, checks, voice. | tester only | [Tester and CI](Tester-and-CI) |

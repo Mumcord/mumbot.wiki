@@ -82,11 +82,11 @@ Also needs `server.server_cert_sha256`. See [Peer](Peer).
 |---|---|---|
 | `channels` | required | Channels to record (names, `Root/Paths` or ids); `["*"]` means every channel. Private messages never. |
 | `exclude` | `[]` | Channels never recorded; wins over `channels`. |
-| `retention_days` | `7` | Days a message is kept. Up to 0.6.1: 1 to 7. Next release: `0` = no time limit, otherwise 1 to 36500. |
-| `max_messages_per_channel` | `5000` | Newest messages kept per channel. Up to 0.6.1: 1 to 100000. Next release: `0` = any number, otherwise 1 to 100000000. |
+| `retention_days` | `7` | Days a message is kept. Up to 0.6.1: 1 to 7. Since 0.7.0: `0` = no time limit, otherwise 1 to 36500. |
+| `max_messages_per_channel` | `5000` | Newest messages kept per channel. Up to 0.6.1: 1 to 100000. Since 0.7.0: `0` = any number, otherwise 1 to 100000000. |
 | `database` | `history.sqlite3` in the data folder | SQLite file, created readable only by the bot's user. One per server. |
 
-New in the next release (in `main` now):
+New in 0.7.0:
 
 | Key | Default | Meaning |
 |---|---|---|
@@ -99,7 +99,7 @@ New in the next release (in `main` now):
 | `link` | `"relay"` | Fast link for Mumcord 0.11 and newer: `"relay"` (through a mumpeer relay that allows history, no open port), `"direct"` (UDP ports of `[history.direct]`), `"both"` or `"off"` (plugin data only). |
 | `max_requesters` | `8` | People served over the fast link at the same time, 1 to 64. |
 
-### `[history.direct]`: direct connections (next release)
+### `[history.direct]`: direct connections (since 0.7.0)
 
 Required when `link` is `"direct"` or `"both"`.
 

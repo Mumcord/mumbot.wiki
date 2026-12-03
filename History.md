@@ -1,6 +1,6 @@
 # History module
 
-> Available since release 0.2.0. Locked-channel protection since 0.5.0. **History v2** (the sections marked *next release*: retention up to unlimited, pictures, search, edits and deletions, backfill after downtime, the fast link, clean shutdown) is in `main` and comes with the release after 0.6.1. It needs Mumcord 0.11.0 or newer for the new parts; older Mumcord versions keep working as before.
+> Available since release 0.2.0. Locked-channel protection since 0.5.0. **History v2** (the sections marked *since 0.7.0*: retention up to unlimited, pictures, search, edits and deletions, backfill after downtime, the fast link, clean shutdown) is available since [0.7.0](https://github.com/Mumcord/mumbot/releases/tag/v0.7.0). It needs Mumcord 0.11.0 or newer for the new parts; older Mumcord versions keep working as before.
 
 Mumble servers keep no chat history: whoever was offline misses what was said. Mumcord clients fill those gaps among each other with **history sync**, but only while someone who saw the messages is online. The history module is that someone, around the clock. It records the chat of the channels you choose and answers Mumcord's history sync requests exactly like a Mumcord client with "Share my channel history" switched on. Nothing is installed or changed on the server.
 
@@ -35,17 +35,17 @@ mumbot run --config bot.toml --modules history,webhook   # with other modules, o
 | Channels recorded | Only the ones in `channels` (minus `exclude`); `["*"]` means every channel. |
 | Private messages | Never recorded. |
 | Voice | Never recorded. |
-| Kept for | 7 days (`retention_days`; next release: `0` = no time limit, otherwise 1 to 36500). |
-| Kept per channel | The newest 5000 messages (`max_messages_per_channel`; next release: `0` = any number, otherwise up to 100000000). |
+| Kept for | 7 days (`retention_days`; since 0.7.0: `0` = no time limit, otherwise 1 to 36500). |
+| Kept per channel | The newest 5000 messages (`max_messages_per_channel`; since 0.7.0: `0` = any number, otherwise up to 100000000). |
 | Pictures | Next release: recorded with the message, each picture stored once (`record_images`, on). |
 | Database | `history.sqlite3` in the data folder, readable only by the bot's user. |
 | Logs | Counts and errors only; no texts, names or certificate hashes. |
 
-Each stored message holds the channel path, the time the bot received it, the sender's name, the sender's certificate hash and the message HTML; a [backfilled](#filling-gaps-after-downtime-next-release) message also holds who supplied it. Messages from the server itself are not stored. Up to 0.6.1 messages larger than 8 KB (inline images) are not stored; from the next release, messages with inline pictures are recorded (text up to 8 KB, each picture up to 512 KB, 1 MB in all) unless `record_images = false`.
+Each stored message holds the channel path, the time the bot received it, the sender's name, the sender's certificate hash and the message HTML; a [backfilled](#filling-gaps-after-downtime-since-070) message also holds who supplied it. Messages from the server itself are not stored. Up to 0.6.1 messages larger than 8 KB (inline images) are not stored; from the next release, messages with inline pictures are recorded (text up to 8 KB, each picture up to 512 KB, 1 MB in all) unless `record_images = false`.
 
 Old messages are deleted at start, every hour and when a channel exceeds its count. To delete everything at once, stop the bot and delete the database file and its `-wal` and `-shm` files.
 
-## How long it is kept (next release)
+## How long it is kept (since 0.7.0)
 
 | Key | Default | Meaning |
 |---|---|---|
@@ -56,23 +56,23 @@ Old messages are deleted at start, every hour and when a channel exceeds its cou
 
 A bot whose config is not touched keeps 7 days and 5000 messages per channel, as before. Mumcord 0.11.0 and newer page back through everything the bot keeps (500 messages at a time); older Mumcord versions keep getting the last 7 days. For a history without an end, set `retention_days = 0` and `max_messages_per_channel = 0` and read [Disk usage](https://github.com/Mumcord/mumbot/blob/main/docs/history.md#disk-usage) first: one million text messages take roughly 0.2 to 0.5 GB, plus about as much again for the search index.
 
-## Search (next release)
+## Search (since 0.7.0)
 
 Mumcord 0.11.0 and newer can search what the bot recorded: up to 50 hits over the fast link, 20 over plugin data. Only what the person may read is searched (their channels, locked ones only from inside, only messages from before they joined, nothing older than `read_back_days`). Queries are never logged or stored. The index is built in the background for messages stored before the update. `search = false` keeps no index and refuses searches. Details: [Search](https://github.com/Mumcord/mumbot/blob/main/docs/history.md#search).
 
-## Edited and deleted messages (next release)
+## Edited and deleted messages (since 0.7.0)
 
 Mumcord 0.11.0 lets people edit and delete their own messages. The bot applies a change only when it comes from the author's own certificate: a deleted message is removed with its text, search entry and pictures and is never served again, not even through backfill; an edited one is served with its new text, without earlier versions. An edit may not add or remove a picture. Changes the bot verified are served to Mumcord users who were away (`changes`, kept at least 90 days).
 
 **Catching up after downtime:** the bot asks the Mumcord 0.11.0 users on the server for their change lists when it starts receiving a channel and when they say hello (at most every 10 minutes per person and channel). Only the author's own word changes a message. A deletion someone else passes on hides a message at once and erases it when the author confirms it or after `unconfirmed_deletion_days` (default 30); an edit someone else passes on never replaces a recorded text, and nothing passed on is served to others. Details: [Edited and deleted messages](https://github.com/Mumcord/mumbot/blob/main/docs/history.md#edited-and-deleted-messages).
 
-## Filling gaps after downtime (next release)
+## Filling gaps after downtime (since 0.7.0)
 
 While the bot is offline people keep chatting. When it is back, it asks the Mumcord users on the server for the messages of its recorded channels from exactly the time it was away (at most 7 days), the same way a Mumcord client asks another client. It asks 10 seconds after every login and again 10 minutes, 1 hour, 6 hours and 24 hours later. Locked channels are asked for only when the bot sits in them, with the password proof.
 
 Backfilled messages keep their original send time (corrected for the supplier's clock) and are stored with the name and certificate hash of who supplied them. **They are second-hand and unsigned:** someone with a modified client could supply invented messages while the bot asks. `backfill = false` switches this off; the docs show how to list and delete what one person supplied: [Filling gaps after downtime](https://github.com/Mumcord/mumbot/blob/main/docs/history.md#filling-gaps-after-downtime).
 
-## Fast link: relay and direct (next release)
+## Fast link: relay and direct (since 0.7.0)
 
 Mumcord 0.11 and newer load the history over an end-to-end encrypted connection instead of plugin data (history sync v2): pages of 500 messages, up to 8 MB per answer, pictures included, instead of about 3 KB per second. Every request gets exactly what plugin data would give that person. `link` chooses the way:
 
@@ -99,13 +99,13 @@ ports = "40000-40007"                        # one port per person connected at 
 
 The bot binds a port only after an accepted offer, announces exactly the configured addresses, never dials anyone and never asks a router for a port mapping; only the asking person's certificate can connect, and an unused port closes after 10 seconds. Open the UDP range in the firewall, forward it on a home router (and name the router's public address), and in Docker publish it with the same numbers inside and outside (`-p 40000-40007:40000-40007/udp`). Details: [Fast link](https://github.com/Mumcord/mumbot/blob/main/docs/history.md#fast-link-relay-and-direct).
 
-## Stopping the bot (next release)
+## Stopping the bot (since 0.7.0)
 
 On `SIGTERM` (`docker stop`, systemd) or Ctrl+C the bot exits with code 0 within 5 seconds. The history module first stores until when it received its channels, so the next start asks for exactly the time it was away, and writes everything into the database file.
 
 ## Transparency
 
-After every login the bot sets its comment to a fixed notice: which channels it records, how long messages are kept, and that private messages and voice are never recorded. From the next release it states the real limits of your config (including unlimited retention, `read_back_days` and stored pictures) and, unless `backfill = false`, that it asks Mumcord users for messages it missed. This notice cannot be turned off.
+After every login the bot sets its comment to a fixed notice: which channels it records, how long messages are kept, and that private messages and voice are never recorded. Since 0.7.0 it states the real limits of your config (including unlimited retention, `read_back_days` and stored pictures) and, unless `backfill = false`, that it asks Mumcord users for messages it missed. This notice cannot be turned off.
 
 ## Who gets the history
 
